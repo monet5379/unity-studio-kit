@@ -49,10 +49,19 @@ Matt engineering 스킬(`code-review`, `codebase-design`, `improve-codebase-arch
 |------|--------|
 | 스펙 | 기능당 이슈 하나. 라벨 `spec`. 본문: Problem · Stories · Out of Scope · Implementation Decisions |
 | 티켓 | 이슈 하나 (합본 금지). 라벨 `ticket`. 본문 첫 줄 `Parent: #<스펙 번호>`, acceptance, 의존은 `Blocked by: #<번호>` |
-| 상태 | 라벨. triage 5종과 `in-progress` ([템플릿](../../templates/docs/agents/triage-labels.md)). triage 5종의 이름만 프로젝트 말로 바꿀 수 있다 |
+| 종류 (Type) | GitHub Issue Type — `Bug` · `Feature` · `Task`. 스펙과 하위 티켓은 같은 Type을 쓴다. `Ready` 진입 전 필수 |
+| 진행 상태 (Status) | GitHub Project `Status` 필드 — `Backlog` · `Ready` · `In progress` · `In review` · `Done` |
+| 트리아지 (Label) | triage 5종 ([템플릿](../../templates/docs/agents/triage-labels.md)). 이름만 프로젝트 말로 바꿀 수 있다 |
 | 경과 | 이슈 코멘트. 날짜 · 결정 · Play · 스펙과의 차이 |
 
-- `done`은 라벨을 붙이고 그 이슈를 닫는다. Verify를 통과하고, 구조가 바뀌었으면 Record까지 끝난 뒤이다.
+- **축 분리:** 진행 단계는 Project `Status`, 성격은 Issue `Type`, 단위(`spec`·`ticket`)와 트리아지 판단(triage 5종)은 `Label`에만 둔다. `Status`·`Type`과 겹치는 라벨(`in-progress`, `done`, `bug`, `enhancement`, `documentation`, `question`)은 쓰지 않는다.
+- **Status 기준 라벨 전환:** triage 라벨은 이슈당 최대 하나이다. `Status`가 바뀌면 이전 triage 라벨을 떼고 아래 표대로 맞춘다.
+  - `Backlog`: `needs-triage` 또는 `needs-info` (그 외 triage 라벨 제거)
+  - `Ready`: **Type 필수**, `ready-for-agent` 또는 `ready-for-human` (`needs-*`·`wontfix` 제거)
+  - `In progress` · `In review`: triage 라벨 없음 (`ready-*`·`needs-*`·`wontfix` 제거)
+  - `Done`: 이슈 닫기. 정상 완료(`completed`)면 triage 라벨 없음, 미처리 종료(`not_planned`)면 `wontfix`만 유지
+  - 다시 열기(`reopened`): `Backlog`(`needs-triage`) 또는 `Ready`(`ready-for-agent`·`ready-for-human`)로 되돌리고 `wontfix` 제거
+- 완료 닫기는 Verify를 통과하고, 구조가 바뀌었으면 Record까지 끝난 뒤 `Status = Done`으로 옮기고 이슈를 닫는다.
 - `ready-for-human` 이슈는 사람 선행만이다. 뒤 티켓의 `Blocked by`에 넣지 않는다.
 - 라벨이 없으면 triage 표의 이름으로 만든다.
 - `plan/Schedule.md` · `schedule/`은 macro(목표·완료 기준)이다. `/implement` 단위는 티켓 이슈이다.
@@ -85,8 +94,8 @@ behavioral seam(어떤 씬 Play인지)은 타이틀 `AGENTS.md`에 적는다. �
 |------|------|
 | `/implement` 종료 | `/code-review`. 스킬이 없으면 변경 대조 |
 | Verify | 그 작업의 Success Criteria와 「확인」. static은 리뷰. behavioral은 런타임 대조 |
-| Record | 구조·계약이 바뀌면 해당 Architecture·설계 정본. 티켓 이슈가 있으면 라벨 `done` 후 닫기. 계약이 바뀐 페이지만 |
-| 작업 완료 | 그 작업의 Verify. 구조가 바뀌었으면 Record까지. 티켓 이슈가 있으면 라벨 `done` 후 닫기 |
+| Record | 구조·계약이 바뀌면 해당 Architecture·설계 정본. 티켓 이슈가 있으면 `Status = Done` 후 닫기. 계약이 바뀐 페이지만 |
+| 작업 완료 | 그 작업의 Verify. 구조가 바뀌었으면 Record까지. 티켓 이슈가 있으면 `Status = Done` 후 닫기 |
 
 ## Verify
 
@@ -122,9 +131,9 @@ Record 한 줄 형식: `Recovery: 컨텍스트 — 원인: … — 조치: …`
 |------|------|------|
 | Define | `/grill-with-docs`, 스펙의 Problem·Stories·Out of Scope | 사용자와 이해가 같음. 작은 수정은 대화 한 줄 |
 | Design | `/to-spec`의 Implementation Decisions, Architecture | 구조 문서가 현재와 같음. 구조가 그대로면 생략 |
-| 착수 | 티켓 acceptance 또는 Success Criteria, `.meta` | 티켓 이슈가 있으면 라벨 `ready-for-agent` |
-| DoD | Verify. 구조·계약이 바뀌었으면 Record | 티켓 이슈가 있으면 라벨 `done` 후 닫기 |
+| 착수 | 티켓 acceptance 또는 Success Criteria, `.meta` | 티켓 이슈가 있으면 `Status = Ready` · Type 지정 · 라벨 `ready-for-agent` |
+| DoD | Verify. 구조·계약이 바뀌었으면 Record | 티켓 이슈가 있으면 `Status = Done` 후 닫기 |
 | Build | `/implement`, `/tdd` | diff와 테스트 코드. asmdef 컴파일 확인까지. red/green은 사용자가 실행해 넘긴다 |
 | Verify | `/code-review`와 그 작업의 「확인」 | Spec 축과 Success Criteria. behavioral은 사용자가 넘긴 실행 결과 |
-| Record | 커밋은 타이틀 규칙. 구조·계약이 바뀌면 해당 Architecture·설계 정본·Plan | 바뀐 페이지만. 티켓 이슈는 라벨 `done` 후 닫기. archive는 스펙 이슈를 닫는 동작 |
+| Record | 커밋은 타이틀 규칙. 구조·계약이 바뀌면 해당 Architecture·설계 정본·Plan | 바뀐 페이지만. 티켓 이슈는 `Status = Done` 후 닫기. archive는 스펙 이슈를 닫는 동작 |
 | Recovery | `/grill-with-docs`(방향), Architecture 재배치(구조) | 컨텍스트·방향·구조만 Record 한 줄 |

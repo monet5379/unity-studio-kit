@@ -43,7 +43,7 @@ Kit Assets·문서 관례: `unity-studio-kit/docs/game/AssetsLayout.md` · `Docu
 ### 프로세스 · 문서
 
 - 진행·닫기: `unity-studio-kit/docs/game/DevelopmentProcess.md`. 스킬이 있으면 그 체인으로 진행하고, 없으면 같은 닫기 조건을 대화로 수행한다.
-- 착수·DoD·Status: `unity-studio-kit/templates/docs/agents/triage-labels.md`. 착수는 `ready-for-agent`. 완료는 Verify(구조가 바뀌었으면 Record)와 `done`.
+- 착수·DoD·Status: `unity-studio-kit/templates/docs/agents/triage-labels.md`. 진행 상태는 Project `Status`, 성격은 Issue `Type`, 착수는 `Status = Ready` · Type 지정 · `ready-for-agent`. 완료는 Verify(구조가 바뀌었으면 Record) 후 `Status = Done`으로 닫기.
 - 작업 종류별 읽기: `unity-studio-kit/docs/game/Documentation.md` §작업 유형별 읽기. 이 repo는 경로만 채운다.
 - 산출물은 규모에 비례한다. 작은 수정은 대화 한 줄로 Define한다. Plan·Architecture는 구조가 바뀔 때만 갱신한다.
 - 글쓰기 WritingGuide · 형식 Documentation(Architecture 골격·ADR·설계 정본).
@@ -73,7 +73,7 @@ Kit 규약과 다른 값은 반드시 이 표(또는 아래 커밋 표)에 적�
 | 설계 정본 (Technical Design) | 예: `docs/design/ClassStructure.md` 또는 — |
 | Issue tracker | 이 repo의 GitHub Issues. 스펙 라벨 `spec`, 티켓 라벨 `ticket` · `Parent: #n` |
 | Issue tracker 모드 | GitHub (Kit 기본). 로컬 파일만 쓰려면 `로컬 티켓만` |
-| Status 어휘 | triage 5종 라벨 이름만. 수명주기 `in-progress`·`done`은 Kit 고정 |
+| Status 어휘 | triage 5종 라벨 이름만. Project `Status` 5단계·Issue `Type` 3종은 Kit 고정 |
 | Optimization | 추적 시 `docs/.../optimization/` · 소규모면 — |
 | behavioral seam | 예: `Demo.unity` Play 또는 — |
 | 측정·「완료」제약 | (타이틀이 채움, 없으면 —) |
