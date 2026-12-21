@@ -18,7 +18,7 @@ personal · game 공통으로, 에이전트가 **어디까지 손대고 어떻�
 
 ## 정본 우선순위
 
-- 프로젝트 `AGENTS.md` override > Kit profile(personal / game) > Kit common. override는 AGENTS의 override 표에 적힌 값만 해당한다.
+- 프로젝트 `AGENTS.md` override > Kit profile(personal / game / prototype) > Kit common. override는 AGENTS의 override 표에 적힌 값만 해당한다.
 - 코드 > 프로젝트 정본 문서 (game: Architecture ≥ 설계 정본 · personal: Architecture ≥ README Invariants). game의 스킬 규칙 사다리는 [DevelopmentProcess](../game/DevelopmentProcess.md#스킬-규칙-우선순위).
 
 override 표(또는 커밋 표)에 적었을 때 Kit와 달라도 되는 항목이다.
@@ -57,4 +57,4 @@ override 표(또는 커밋 표)에 적었을 때 Kit와 달라도 되는 항목�
 
 ## 프로필
 
-프로세스 무게·Plan·배포 규약은 `docs/personal/` · `docs/game/` (및 해당 `.cursor/rules`)에서 정한다.
+프로세스 무게·Plan·배포 규약은 `docs/personal/` · `docs/game/` · `docs/prototype/` (및 해당 `.cursor/rules`)에서 정한다. 멀티모델 협업과 GitHub Issues 인수인계는 [MultiModelWorkflow.md](MultiModelWorkflow.md)를 따른다.

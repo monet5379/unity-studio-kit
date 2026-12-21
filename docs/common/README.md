@@ -12,6 +12,7 @@ personal · game **양쪽**에 쓰는 정본이다. 프로필 차이는 `docs/pe
 | [ShellSafety.md](ShellSafety.md) | 참조 | 항상 | Shell 삭제 안전 |
 | [UnityCliAgent.md](UnityCliAgent.md) | 참조 | 항상 | Unity headless — 에이전트 Shell 금지, 로컬 래퍼 안내 |
 | [AgentWorkflow.md](AgentWorkflow.md) | 프로세스 | 항상 | 스코프·포니테일·검증 · 스킬은 요청·단계 시에만 |
+| [MultiModelWorkflow.md](MultiModelWorkflow.md) | 프로세스 | 멀티모델 협업 시 | Claude(설계)→Grok(구현)→Gemini(리뷰) 역할·이슈 축 분리·Kit 접근성 |
 | [RulesEvaluationScorecard.md](RulesEvaluationScorecard.md) | 프로세스 | Kit·규칙 점검 시 | 블록별 등급·메모·횡단 패스 |
 | [DevImgui.md](DevImgui.md) | 참조 | **선택** · IMGUI 작업 시 | 개발용 Title/Content/Button |
 
