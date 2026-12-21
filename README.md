@@ -15,18 +15,19 @@ Unity 프로젝트를 열 때마다 규칙을 복사하지 않도록, **공통 C
 
 ## 프로필 고르기
 
-규칙은 세 층이다. **common은 항상** 쓰고, personal과 game 중 **하나만** 고른다.
+규칙은 네 층이다. **common은 항상** 쓰고, personal · game · prototype 중 **하나만** 고른다.
 
 | 층 | 언제 | 문서 무게 |
 |----|------|-----------|
-| **common** | 모든 Unity 작업 | `.meta`, C#, 스코프, Shell, 커밋 |
+| **common** | 모든 작업 | `.meta`, C#, 스코프, 멀티모델 워크플로우, Shell, 커밋 |
 | **personal** | 공개 패키지·실험·데모 | README (계약) + Architecture |
 | **game** | 출시·팀 타이틀 | Architecture · Plan · 개발 프로세스 |
+| **prototype** | HTML/JS 규칙·밸런스 검증 | 질문·종료 조건 · 헤드리스 검증 · 본편 이관 |
 
 프로젝트 루트 `AGENTS.md`에 적는다.
 
 ```text
-profile: personal   # or game
+profile: personal   # or game | prototype
 ```
 
 자세한 차이: [`docs/personal/Overview.md`](docs/personal/Overview.md) · [`docs/game/Overview.md`](docs/game/Overview.md)
@@ -67,6 +68,7 @@ personal / game은 `alwaysApply: false` — `profile:`에 맞는 것만 따른�
 | 공통 | [docs/common](docs/common/README.md) · [규칙 평가 스코어카드](docs/common/RulesEvaluationScorecard.md) |
 | personal | [docs/personal](docs/personal/README.md) |
 | game | [docs/game](docs/game/README.md) |
+| prototype | [docs/prototype](docs/prototype/README.md) |
 | 템플릿 | [templates](templates/README.md) |
 | Matt engineering 스킬 | 타이틀 `.agents/skills/` — `code-review` · `codebase-design` · `improve-codebase-architecture` (Kit `.cursor/skills/`에 중복 없음) |
 | DOTS skill | [`.cursor/skills/unity-ecs-patterns`](.cursor/skills/unity-ecs-patterns/SKILL.md) |
