@@ -70,7 +70,7 @@ personal / game은 `alwaysApply: false` — `profile:`에 맞는 것만 따른�
 | game | [docs/game](docs/game/README.md) |
 | prototype | [docs/prototype](docs/prototype/README.md) |
 | 템플릿 | [templates](templates/README.md) |
-| Matt engineering 스킬 | 타이틀 `.agents/skills/` — `code-review` · `codebase-design` · `improve-codebase-architecture` (Kit `.cursor/skills/`에 중복 없음) |
+| 공통 스킬 (Matt · Ponytail) | [`skills/`](skills/README.md) · 정션 연결 [`scripts/link-skills.ps1`](scripts/link-skills.ps1) |
 | DOTS skill | [`.cursor/skills/unity-ecs-patterns`](.cursor/skills/unity-ecs-patterns/SKILL.md) |
 | 빌드 skill | [`.cursor/skills/unity-build-pipeline`](.cursor/skills/unity-build-pipeline/SKILL.md) |
 
