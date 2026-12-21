@@ -1,0 +1,5 @@
+interface:
+  display_name: "Issue to PR"
+  short_description: "Branch, implement, review, test locally, open a Draft PR"
+policy:
+  allow_implicit_invocation: false

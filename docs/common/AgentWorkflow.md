@@ -36,7 +36,7 @@ override 표(또는 커밋 표)에 적었을 때 Kit와 달라도 되는 항목�
 | 톤 예외 경로 | override 표 |
 | behavioral seam | override 표 |
 
-스킬 루트는 `.agents/skills/`만이다. type은 [CommitMessages](CommitMessages.md)의 9종만이다. 이 둘은 override 표에 다른 값을 적어도 바뀌지 않는다.
+공통 스킬 정본(Matt Pocock · Ponytail)은 이 Kit의 [`skills/`](../../skills/README.md)에 두고, 로컬 프로젝트나 전역에는 [`scripts/link-skills.ps1`](../../scripts/link-skills.ps1)로 정션 연결한다. type은 [CommitMessages](CommitMessages.md)의 9종만이다.
 
 ## 포니테일
 
@@ -44,7 +44,7 @@ override 표(또는 커밋 표)에 적었을 때 Kit와 달라도 되는 항목�
 비 trivial 로직 뒤에는 깨지면 실패하는 **실행 가능한 검증 하나**(작은 assert/테스트; 무거운 fixture 불필요)를 남긴다.  
 이 검증은 코드 안의 assert·작은 테스트이다. Play·스모크·QA 제안은 game이면 [DevelopmentProcess](../game/DevelopmentProcess.md) §Verify를 따른다.
 
-에이전트용 전문은 Kit가 배포하지 않는다. 프로젝트 `.cursor/skills/ponytail/`(`/ponytail`)로 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)을 각색·설치한다 (MIT). 고지: [`NOTICE`](../../NOTICE).
+공통 Ponytail 6종 스킬 정본은 이 Kit의 [`skills/`](../../skills/README.md)에 두며, 로컬에서는 [`scripts/link-skills.ps1`](../../scripts/link-skills.ps1)로 정션 연결해 중복 복사 없이 사용한다 ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), MIT · 고지: [`NOTICE`](../../NOTICE)).
 
 ## 검증
 

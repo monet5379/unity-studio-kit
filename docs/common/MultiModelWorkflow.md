@@ -4,16 +4,17 @@
 
 관련: [AgentWorkflow.md](AgentWorkflow.md) · [CommitMessages.md](CommitMessages.md)
 
-## 역할 분담
+## 역할 분담 및 기본 스킬
 
-| 단계 | 담당 모델 | 입력 | 산출물 |
-|------|-----------|------|--------|
-| 1. 기획 · 설계 · 분해 | **Claude Code** | 요구사항 · 기존 코드/ADR | 스펙 이슈(`spec`) · 하위 구현 티켓(`ticket`) |
-| 2. 구현 · 브랜치 · PR | **Grok 4.7** | `Ready` 상태 구현 티켓 | `issue/<번호>-<slug>` 브랜치 · 커밋 · PR |
-| 3. PR 리뷰 · 교차 검증 | **Gemini Neon** | 열린 PR diff · 스펙 이슈 | PR 리뷰 코멘트 · 승인/수정 판정 |
-| 4. 최종 확인 · 머지 | **CI + 사람** | 통과한 CI · 리뷰 완료 PR | Merge commit · 이슈 `Done` 마감 |
+| 단계 | 담당 모델 | 입력 | 산출물 | 기본 스킬 (`skills/`) |
+|------|-----------|------|--------|------------------------|
+| 1. 기획 · 설계 · 분해 | **Claude Code** | 요구사항 · 기존 코드/ADR | 스펙 이슈(`spec`) · 하위 구현 티켓(`ticket`) | `grill-with-docs` · `domain-modeling` · `to-spec` · `to-tickets` |
+| 2. 구현 · 브랜치 · PR | **Grok 4.7** | `Ready` 상태 구현 티켓 | `issue/<번호>-<slug>` 브랜치 · 커밋 · PR | `implement` · `tdd` · `ponytail` · `issue-to-pr` · 자체 점검 `mp-code-review` |
+| 3. PR 리뷰 · 교차 검증 | **Gemini Neon** | 열린 PR diff · 스펙 이슈 | PR 리뷰 코멘트 · 승인/수정 판정 | `mp-code-review` · `ponytail-review` · `ponytail-audit` |
+| 4. 최종 확인 · 머지 | **CI + 사람** | 통과한 CI · 리뷰 완료 PR | Merge commit · 이슈 `Done` 마감 | — |
 
 - 구현한 모델(Grok)과 리뷰하는 모델(Gemini)을 분리해 자기 확증 편향을 줄인다.
+- 공통 스킬 정본은 이 저장소의 [`skills/`](../../skills/README.md)에 둔다. 로컬에서는 [`scripts/link-skills.ps1`](../../scripts/link-skills.ps1)로 정션 연결하고, 원격 에이전트는 Public GitHub URL(`skills/`)을 직접 참조한다.
 - 프로젝트별 예외(예: 예약 아침 루틴의 모델·시간표)는 각 저장소 `AGENTS.md` 또는 `docs/agents/`에 override로 둔다.
 
 ## 단계별 규약
