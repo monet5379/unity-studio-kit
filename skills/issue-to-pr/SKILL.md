@@ -1,6 +1,6 @@
 ---
 name: issue-to-pr
-description: "티켓 이슈 하나를 받아 브랜치 생성부터 구현·자체 리뷰·수정·로컬 테스트·PR까지 이어서 한다. 기본 구현 담당은 Grok 4.7, PR 교차 검증 리뷰는 Gemini Neon이다."
+description: "티켓 이슈 하나를 받아 브랜치 생성부터 구현·자체 리뷰·수정·로컬 테스트·PR까지 이어서 한다."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 사용법: `/issue-to-pr <이슈 번호>`. 받은 번호는 늘 티켓 하나로 다룬다. 상위(스펙) 이슈의 하위 이슈를 한꺼번에 진행하려면 [`/spec-to-prs`](../spec-to-prs/SKILL.md)를 쓴다. 결정과 이유는 [ADR 0053](../../../docs/adr/0053-issue-to-pr-pipeline-and-local-test-runs.md) · [ADR 0059](../../../docs/adr/0059-spec-to-prs-skill-and-stacked-sub-issues.md)이다.
 
-흐름에서 이 스킬이 맡는 곳은 PR 생성까지다(기본 구현 담당: Grok 4.7). 그 뒤 Gemini Neon이 PR을 교차 검증 리뷰하고, CI와 사람 확인을 거쳐 머지한다([MultiModelWorkflow.md](../../docs/common/MultiModelWorkflow.md)).
+흐름에서 이 스킬이 맡는 곳은 PR 생성까지다. 그 뒤 PR 리뷰와 CI, 사람 확인을 거쳐 머지한다.
 
 저장소 이름(`<owner>/<repo>`), 기본 base 브랜치(`develop` 또는 `main`), Project 보드 번호, 로컬 테스트 명령어는 현재 저장소의 `AGENTS.md`와 `docs/agents/issue-tracker.md`에서 읽는다.
 
@@ -40,7 +40,7 @@ disable-model-invocation: true
 
 서브에이전트 규칙:
 
-- 기본 범용 서브에이전트를 쓰고 `model` 인자를 넘기지 않는다(메인과 같은 모델). 다른 모델로 돌릴 때만 넘긴다. 넘긴 값이 `.cursor/agents/` frontmatter보다 우선한다.
+- 기본 범용 서브에이전트를 쓰고 `model` 인자를 넘기지 않는다(메인과 같은 모델).
 - 서브에이전트는 이전 대화를 모른다. 지시문에 아래 **넘길 것**을 빠짐없이 적는다. 파일 내용은 붙이지 말고 경로를 적는다(작업 폴더를 공유한다).
 - 포그라운드로 띄우고 끝날 때까지 기다린다. 코드를 고치는 서브에이전트는 한 번에 하나만 띄운다.
 - 서브에이전트가 해도 되는 것: 파일 수정, 현재 브랜치에 커밋, `scripts\unity-test-editmode.bat -Filter …` · `scripts\unity-test-playmode.bat -Filter …`로 관련 테스트만 돌리기.
@@ -126,7 +126,7 @@ git switch -c issue/<번호>-<slug> <base>
    - **실행 결과:** 예) `EditMode 전체 통과 · PlayMode 통과 · 플레이테스트 대기 · Backend 해당 없음 · Player 해당 없음`. AGENTS.md 테스트 실행 기준 표에서 이 변경이 PlayMode Backend·Addressables·Player 대상이면 "사람이 실행 필요"로 적는다.
    - **`<details>`:** 변경 요약, 리뷰 반영 내역과 남긴 judgement call, 테스트 실행 횟수와 고친 실패, 커밋에서 뺀 파일, 시작 전 변경 목록(로컬 테스트는 이 파일들이 있는 상태로 돌았다고 적는다). 푸터에 `Closes #<번호>`.
    - 끝에 시스템이 정한 PR attribution 줄.
-4. PR을 열면 Project `Status`를 `In review`로 바꾼다. Gemini Neon 리뷰와 CI·사람 확인이 끝나면 머지한다.
+4. PR을 열면 Project `Status`를 `In review`로 바꾼다. PR 리뷰와 CI·사람 확인이 끝나면 머지한다.
 
 ## 6. 마무리 보고
 
@@ -135,6 +135,6 @@ git switch -c issue/<번호>-<slug> <base>
 - PR URL, 브랜치, 커밋 수
 - 테스트 결과 한 줄
 - 서브에이전트 실행 수(구현·수정)
-- 다음 할 일: Gemini Neon PR 교차 검증 리뷰, (필요 시) 플레이테스트·요약 다듬기, Ready for review, 머지
+- 다음 할 일: PR 리뷰, (필요 시) 플레이테스트·요약 다듬기, Ready for review, 머지
 - 남긴 judgement call 수
 이슈를 `Status = Done`으로 옮기거나 닫지 않는다. 머지가 `Closes`로 닫는다. behavioral Success Criteria는 플레이테스트 전이라 pass로 적지 않는다.

@@ -57,4 +57,4 @@ override 표(또는 커밋 표)에 적었을 때 Kit와 달라도 되는 항목�
 
 ## 프로필
 
-프로세스 무게·Plan·배포 규약은 `docs/personal/` · `docs/game/` · `docs/prototype/` (및 해당 `.cursor/rules`)에서 정한다. 멀티모델 협업과 GitHub Issues 인수인계는 [MultiModelWorkflow.md](MultiModelWorkflow.md)를 따른다.
+프로세스 무게·Plan·배포 규약은 `docs/personal/` · `docs/game/` · `docs/prototype/` (및 해당 `.cursor/rules`)에서 정한다. GitHub Issues · PR 진행은 [MultiModelWorkflow.md](MultiModelWorkflow.md)를 따른다.
