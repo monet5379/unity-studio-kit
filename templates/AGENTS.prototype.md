@@ -7,7 +7,7 @@ kit_remote: https://github.com/monet5379/unity-studio-kit
 ```
 
 Unity 본편(`<MainRepo>`)의 게임 규칙·밸런스를 구현 전에 검증하는 HTML/JS 프로토타입이다.
-공통 규칙(멀티모델 워크플로우·이슈·커밋·프로토타입 검증 원칙)은 `unity-studio-kit`을 정본으로 따르며, 아래 항목만 이 프로젝트의 고유 설정이다.
+공통 규칙(이슈·PR 워크플로우·커밋·프로토타입 검증 원칙)은 `unity-studio-kit`을 정본으로 따르며, 아래 항목만 이 프로젝트의 고유 설정이다.
 
 | Kit | 경로 |
 |-----|------|
@@ -38,4 +38,4 @@ Unity 본편(`<MainRepo>`)의 게임 규칙·밸런스를 구현 전에 검증�
 
 ## 커밋
 
-- 사용자가 명시적으로 요청할 때만 커밋한다(또는 멀티모델 워크플로우의 `issue/*` 브랜치 작업 시 Kit `CommitMessages.md` 준수).
+- 사용자가 명시적으로 요청할 때만 커밋한다(또는 이슈·PR 워크플로우의 `issue/*` 브랜치 작업 시 Kit `CommitMessages.md` 준수).

@@ -19,7 +19,7 @@ Unity 프로젝트를 열 때마다 규칙을 복사하지 않도록, **공통 C
 
 | 층 | 언제 | 문서 무게 |
 |----|------|-----------|
-| **common** | 모든 작업 | `.meta`, C#, 스코프, 멀티모델 워크플로우, Shell, 커밋 |
+| **common** | 모든 작업 | `.meta`, C#, 스코프, 이슈·PR 워크플로우, Shell, 커밋 |
 | **personal** | 공개 패키지·실험·데모 | README (계약) + Architecture |
 | **game** | 출시·팀 타이틀 | Architecture · Plan · 개발 프로세스 |
 | **prototype** | HTML/JS 규칙·밸런스 검증 | 질문·종료 조건 · 헤드리스 검증 · 본편 이관 |
