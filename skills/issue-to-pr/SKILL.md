@@ -123,8 +123,8 @@ git switch -c issue/<번호>-<slug> <base>
 3. `gh pr create --draft --base <base에서 origin/을 뗀 브랜치>`로 연다(기본 `develop`). 본문은 [`.github/pull_request_template.md`](../../../.github/pull_request_template.md) 형식이다.
    - `<base>`가 `origin/develop`이 아니면, 요약 위 첫 줄에 `> #<앞 PR> 위에 쌓은 PR — 그 PR이 머지되면 base가 develop으로 바뀐다. 순서대로 머지한다`를 둔다.
    - **요약:** 에이전트 초안 2~3문장을 쓰고 첫 줄에 `> 요약 초안 — 사람이 다듬는다`를 둔다.
-   - **실행 결과:** 예) `EditMode 전체 통과 · PlayMode 통과 · 플레이테스트 대기 · Backend 해당 없음 · Player 해당 없음`. AGENTS.md 테스트 실행 기준 표에서 이 변경이 PlayMode Backend·Addressables·Player 대상이면 "사람이 실행 필요"로 적는다.
-   - **`<details>`:** 변경 요약, 리뷰 반영 내역과 남긴 judgement call, 테스트 실행 횟수와 고친 실패, 커밋에서 뺀 파일, 시작 전 변경 목록(로컬 테스트는 이 파일들이 있는 상태로 돌았다고 적는다). 푸터에 `Closes #<번호>`.
+   - **실행 결과:** 예) `scripts/unity-test.bat -Lane All: EditMode 전체 통과 · PlayMode 통과 · 플레이테스트 대기 · Backend 해당 없음 · Player 해당 없음`. 돌린 명령을 빼지 않는다(PR 본문 검사가 찾는다). AGENTS.md 테스트 실행 기준 표에서 이 변경이 PlayMode Backend·Addressables·Player 대상이면 "사람이 실행 필요"로 적는다.
+   - **`<details>`:** 변경 요약, 리뷰 반영 내역과 남긴 judgement call, 테스트 실행 횟수와 고친 실패, 커밋에서 뺀 파일, 시작 전 변경 목록(로컬 테스트는 이 파일들이 있는 상태로 돌았다고 적는다). 푸터에 `Refs #<번호>`. `Closes`·`Fixes`는 PR 본문 검사가 막으므로 쓰지 않는다.
    - 끝에 시스템이 정한 PR attribution 줄.
 4. PR을 열면 Project `Status`를 `In review`로 바꾼다. PR 리뷰와 CI·사람 확인이 끝나면 머지한다.
 
@@ -135,6 +135,7 @@ git switch -c issue/<번호>-<slug> <base>
 - PR URL, 브랜치, 커밋 수
 - 테스트 결과 한 줄
 - 서브에이전트 실행 수(구현·수정)
-- 다음 할 일: PR 리뷰, (필요 시) 플레이테스트·요약 다듬기, Ready for review, 머지
+- 다음 할 일: PR 리뷰, (필요 시) 플레이테스트·요약 다듬기, 실행 결과의 "플레이테스트 대기"를 결과로 바꾸기, Ready for review, 머지, 이슈 닫기
 - 남긴 judgement call 수
-이슈를 `Status = Done`으로 옮기거나 닫지 않는다. 머지가 `Closes`로 닫는다. behavioral Success Criteria는 플레이테스트 전이라 pass로 적지 않는다.
+
+이 스킬은 이슈를 `Status = Done`으로 옮기거나 닫지 않는다. `Refs`는 머지해도 이슈를 닫지 않으므로, 머지 뒤 사람이 닫거나 에이전트에게 닫아 달라고 요청해야 한다는 것을 보고에 적는다. 닫는 절차는 `docs/agents/issue-tracker.md`를 따른다. behavioral Success Criteria는 플레이테스트 전이라 pass로 적지 않는다.
