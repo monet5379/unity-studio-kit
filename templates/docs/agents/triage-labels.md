@@ -14,7 +14,7 @@
 | `ready-for-human` | `ready-for-human` | 사람이 구현해야 함 |
 | `wontfix` | `wontfix` | 처리하지 않음 |
 
-트래커 어휘가 다르면 **이 표의 오른쪽 열만** 고친다. `ready-for-human`은 사람 선행만이다. 뒤 티켓의 `Blocked by`에 넣지 않는다.
+트래커 어휘가 다르면 **이 표의 오른쪽 열만** 고친다. `ready-for-human`은 사람 선행만이다. 뒤 티켓의 선행 이슈로 걸지 않는다.
 
 ## Status 기준 라벨 전환
 

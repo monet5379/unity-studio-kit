@@ -17,15 +17,18 @@ disable-model-invocation: true
 1. `gh issue view <번호> --comments`로 현재 저장소의 상위 이슈를 읽고 제목을 말한다. 상위 이슈에는 `ready-for-agent`를 요구하지 않는다.
 2. sub-issue를 가져온다:
    `gh api repos/{owner}/{repo}/issues/<번호>/sub_issues --paginate --jq '.[] | {number, title, state, labels: [.labels[].name]}'`
-   열린 sub-issue가 없으면 멈추고, 티켓 하나라면 `/issue-to-pr`를 쓰라고 안내한다.
+   본문에만 `Parent: #<번호>`를 적은 티켓도 찾아 합친다:
+   `gh issue list --state open --label ticket --limit 500 --json number,title,state,labels,body --jq '.[] | select(.body | test("(?m)^Parent: #<번호>\\s*$")) | {number, title, state, labels: [.labels[].name]}'`
+   이렇게 찾은 티켓은 sub-issue와 똑같이 다루고, 연결이 빠졌다고 보고에 적는다. 연결을 대신 고치지는 않는다.
+   둘 다 없으면 멈추고, 티켓 하나라면 `/issue-to-pr`를 쓰라고 안내한다.
 3. `issue-to-pr` 0단계 5·7번(작업 트리, Unity 프로세스)을 확인한다.
 
 ## 1. 대상 고르기
 
-열린 sub-issue 중 `ready-for-agent`가 있고, Issue `Type`이 채워져 있고, Project `Status`가 `In progress`·`In review`·`Done`이 아니고, `issue-to-pr` 0단계 6번(열린 PR·원격 브랜치)을 통과한 이슈를 본다. 각 이슈의 `Blocked by`로 나눈다.
+열린 sub-issue 중 `ready-for-agent`가 있고, Issue `Type`이 채워져 있고, Project `Status`가 `In progress`·`In review`·`Done`이 아니고, `issue-to-pr` 0단계 6번(열린 PR·원격 브랜치)을 통과한 이슈를 본다. 각 이슈의 선행 이슈로 나눈다. 선행 이슈는 `issue-to-pr` 0단계 3번처럼 GitHub issue dependency와 본문 `Blocked by`를 합친 것이다.
 
-| `Blocked by` | 판정 | `<base>` |
-|--------------|------|----------|
+| 선행 이슈 | 판정 | `<base>` |
+|-----------|------|----------|
 | 모두 닫힘 | 진행 | `origin/develop` |
 | 열린 이슈가 정확히 하나이고, 그 이슈에 `issue/<번호>-*` 브랜치의 열린 PR이 있음 | 쌓아서 진행 | `origin/<그 PR head 브랜치>` |
 | 열린 이슈가 정확히 하나이고, 그 이슈도 이번 대상임 | 대기 (앞 이슈가 PR까지 가면 쌓아서 진행) | — |

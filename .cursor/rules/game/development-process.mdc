@@ -25,10 +25,10 @@ alwaysApply: false
 
 ## Issue tracker
 
-- 정본은 이 repo의 GitHub Issues. 스펙은 라벨 `spec`, 티켓은 라벨 `ticket`과 `Parent: #n`. publish는 `gh issue create`, fetch는 `gh issue view`.
+- 정본은 이 repo의 GitHub Issues. 스펙은 라벨 `spec`, 티켓은 라벨 `ticket`과 GitHub sub-issue(`--parent`). publish는 `gh issue create`, fetch는 `gh issue view`.
 - override 표에 모드가 없으면 GitHub. `로컬 티켓만`일 때만 로컬 파일. 한 세션은 `.scratch/<feature>/`.
 - 진행 상태는 Project `Status`(`Backlog`·`Ready`·`In progress`·`In review`·`Done`), 종류는 Issue `Type`(`Bug`·`Feature`·`Task`, `Ready` 전 필수), 판단은 triage 5종 라벨([triage-labels](../../../templates/docs/agents/triage-labels.md))에만 둔다. 겹치는 라벨(`in-progress`·`done`·`bug`·`enhancement`·`documentation`·`question`)은 쓰지 않는다.
-- triage 라벨은 이슈당 최대 하나이고 `Status` 전환 시 이전 라벨을 뗀다(`In progress`·`In review`·정상 `Done`은 triage 라벨 없음, 미처리 `Done`만 `wontfix`). 이름 override는 triage 5종만. `Blocked by: #n`. `ready-for-human`은 사람 선행, 블로킹 아님.
+- triage 라벨은 이슈당 최대 하나이고 `Status` 전환 시 이전 라벨을 뗀다(`In progress`·`In review`·정상 `Done`은 triage 라벨 없음, 미처리 `Done`만 `wontfix`). 이름 override는 triage 5종만. 선행 관계는 GitHub issue dependency(`--blocked-by`)이고 본문 `Parent:`·`Blocked by:`는 보조. `ready-for-human`은 사람 선행, 블로킹 아님.
 - 계약 변경은 풀 그릴. 버그는 티켓 코멘트, 새 스펙 아님. 다음 티켓은 behavioral 완료 후. Record는 바뀐 페이지만. Architecture·설계 정본은 레포에 둔다.
 
 ## 닫기

@@ -48,7 +48,7 @@ Matt engineering 스킬(`code-review`, `codebase-design`, `improve-codebase-arch
 | 역할 | GitHub |
 |------|--------|
 | 스펙 | 기능당 이슈 하나. 라벨 `spec`. 본문: Problem · Stories · Out of Scope · Implementation Decisions |
-| 티켓 | 이슈 하나 (합본 금지). 라벨 `ticket`. 본문 첫 줄 `Parent: #<스펙 번호>`, acceptance, 의존은 `Blocked by: #<번호>` |
+| 티켓 | 이슈 하나 (합본 금지). 라벨 `ticket`. 스펙의 sub-issue로 만들고(`--parent`), 선행 관계는 issue dependency(`--blocked-by`)로 건다. 본문에는 acceptance를 적는다 |
 | 종류 (Type) | GitHub Issue Type — `Bug` · `Feature` · `Task`. 스펙과 하위 티켓은 같은 Type을 쓴다. `Ready` 진입 전 필수 |
 | 진행 상태 (Status) | GitHub Project `Status` 필드 — `Backlog` · `Ready` · `In progress` · `In review` · `Done` |
 | 트리아지 (Label) | triage 5종 ([템플릿](../../templates/docs/agents/triage-labels.md)). 이름만 프로젝트 말로 바꿀 수 있다 |
@@ -62,7 +62,8 @@ Matt engineering 스킬(`code-review`, `codebase-design`, `improve-codebase-arch
   - `Done`: 이슈 닫기. 정상 완료(`completed`)면 triage 라벨 없음, 미처리 종료(`not_planned`)면 `wontfix`만 유지
   - 다시 열기(`reopened`): `Backlog`(`needs-triage`) 또는 `Ready`(`ready-for-agent`·`ready-for-human`)로 되돌리고 `wontfix` 제거
 - 완료 닫기는 Verify를 통과하고, 구조가 바뀌었으면 Record까지 끝난 뒤 `Status = Done`으로 옮기고 이슈를 닫는다.
-- `ready-for-human` 이슈는 사람 선행만이다. 뒤 티켓의 `Blocked by`에 넣지 않는다.
+- 부모와 선행 관계의 정본은 GitHub의 sub-issue와 issue dependency이다. 본문의 `Parent: #<번호>`·`Blocked by: #<번호>`는 보조 표기이고, 이 기능을 쓸 수 없는 저장소에서만 정본을 대신한다.
+- `ready-for-human` 이슈는 사람 선행만이다. 뒤 티켓의 선행 이슈로 걸지 않는다.
 - 라벨이 없으면 triage 표의 이름으로 만든다.
 - `plan/Schedule.md` · `schedule/`은 macro(목표·완료 기준)이다. `/implement` 단위는 티켓 이슈이다.
 - 기능 archive는 스펙 이슈를 닫는 동작이다.

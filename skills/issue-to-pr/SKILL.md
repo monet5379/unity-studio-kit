@@ -55,8 +55,8 @@ disable-model-invocation: true
 
 1. `gh issue view <번호> --comments`로 현재 저장소의 이슈 본문·댓글을 읽고 제목을 말한다.
 2. 라벨에 `ready-for-agent`가 있고 Issue `Type`이 채워져 있다. `ready-for-human` · `needs-info` · `needs-triage` · `wontfix`이거나 Project `Status`가 `In progress` · `In review` · `Done`이면 멈춘다.
-3. 본문의 `Blocked by` 이슈가 모두 닫혔다.
-4. 부모 스펙을 `gh api repos/{owner}/{repo}/issues/<번호>/parent`로 찾는다(404면 부모 없음). 있으면 함께 읽는다. 리뷰 Spec 축과 테스트 판단의 기준이다.
+3. 선행 이슈가 모두 닫혔다. GitHub issue dependency와 본문의 `Blocked by`를 둘 다 보고, 한쪽에라도 열린 이슈가 있으면 멈춘다. `gh issue view <번호> --json blockedBy --jq '[.blockedBy.nodes[] | select(.state == "OPEN") | .number]'`
+4. 부모 스펙을 `gh api repos/{owner}/{repo}/issues/<번호>/parent`로 찾는다(404면 본문의 `Parent: #<번호>`를 본다. 그것도 없으면 부모 없음). 있으면 함께 읽는다. 리뷰 Spec 축과 테스트 판단의 기준이다.
 5. `git status --porcelain`으로 커밋하지 않은 변경을 본다. 있어도 진행하고, 파일마다 경로와 `git hash-object` 값을 **시작 전 변경 목록**으로 적어 둔다(삭제된 파일은 "삭제"로 적는다). 로컬 작업일 수 있으므로 다음을 지킨다.
    - 목록의 파일은 커밋·stash·되돌리기 하지 않는다. 커밋할 때는 `git add -A`·`git add .`·`git commit -a`를 쓰지 않고 파일을 하나씩 지정한다.
    - 이미 스테이징된 변경이 있거나, 이슈 때문에 목록의 파일을 고쳐야 하거나, 1단계에서 브랜치를 바꿀 수 없으면 멈춘다.

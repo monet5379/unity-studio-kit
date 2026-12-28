@@ -71,7 +71,7 @@ Kit 규약과 다른 값은 반드시 이 표(또는 아래 커밋 표)에 적�
 | 톤 예외 경로 | 예: `docs/interview/` · `Docs/notes/` 또는 — |
 | GDD 경로 | 예: `docs/project/gdd/` 또는 — |
 | 설계 정본 (Technical Design) | 예: `docs/design/ClassStructure.md` 또는 — |
-| Issue tracker | 이 repo의 GitHub Issues. 스펙 라벨 `spec`, 티켓 라벨 `ticket` · `Parent: #n` |
+| Issue tracker | 이 repo의 GitHub Issues. 스펙 라벨 `spec`, 티켓 라벨 `ticket` · 스펙의 sub-issue |
 | Issue tracker 모드 | GitHub (Kit 기본). 로컬 파일만 쓰려면 `로컬 티켓만` |
 | Status 어휘 | triage 5종 라벨 이름만. Project `Status` 5단계·Issue `Type` 3종은 Kit 고정 |
 | Optimization | 추적 시 `docs/.../optimization/` · 소규모면 — |
