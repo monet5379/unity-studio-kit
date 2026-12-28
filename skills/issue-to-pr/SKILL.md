@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 저장소 이름(`<owner>/<repo>`), 기본 base 브랜치(`develop` 또는 `main`), Project 보드 번호, 로컬 테스트 명령어는 현재 저장소의 `AGENTS.md`와 `docs/agents/issue-tracker.md`에서 읽는다.
 
-이 스킬을 부른 것이 아래 일의 명시 요청이다: 브랜치 생성, 커밋, 푸시, Draft PR 생성, 이슈 라벨 변경, Unity CLI 테스트 실행(`scripts/unity-test*.bat` · `scripts/unity-cli-prep.bat`). 이 밖의 일(머지, Ready for review 전환, `develop`·`main` 직접 푸시, 다른 이슈 손대기)은 하지 않는다.
+이 스킬을 부른 것이 아래 일의 명시 요청이다: 브랜치 생성, 커밋, 푸시, Draft PR 생성, 이슈 라벨 변경, Unity CLI 테스트 실행(`scripts/unity-test*.bat` · `scripts/unity-cli-prep.bat`), 이슈가 요구하는 측정(4단계 「측정」). 이 밖의 일(머지, Ready for review 전환, `develop`·`main` 직접 푸시, 다른 이슈 손대기)은 하지 않는다.
 
 멈추는 경우에는 그 자리에서 멈추고, 어디까지 했는지와 사람이 정할 것을 한국어로 보고한다. 우회하지 않는다.
 
@@ -36,7 +36,7 @@ disable-model-invocation: true
 | 구현 | 구현 서브에이전트 (2단계) |
 | 리뷰 | 메인이 `mp-code-review`를 부른다 (안에서 서브에이전트 2개) |
 | 리뷰 지적·테스트 실패 수정 | 수정 서브에이전트 (3·4단계) |
-| 전체 테스트(`-Lane All`)·푸시·Draft PR | 메인 |
+| 전체 테스트(`-Lane All`)·측정·푸시·Draft PR | 메인 |
 
 서브에이전트 규칙:
 
@@ -110,6 +110,16 @@ mobile-idle 저장소 ADR 0036(`docs/adr/0036-ci-by-pr-origin-and-scheduled-auto
 5. exit code `6`(이미 열림)이면 1번으로 돌아간다. 그래도 나면 멈춘다. 컴파일 실패·throw도 원인을 고칠 수 있으면 3번과 같은 횟수 제한으로 고치고, 인프라 문제(라이선스·CLI 경로)면 멈춘다.
 6. 테스트를 고치려고 테스트를 지우거나 `[Ignore]`·`[Explicit]`를 붙이지 않는다. 기대값을 바꿔야 하면 스펙 근거를 커밋 본문에 쓴다.
 
+측정:
+
+이슈의 Success Criteria나 `AGENTS.md`가 이 변경에 수치를 요구할 때만 한다. 용어·기록 형식·재사용 조건은 Kit `unity-studio-kit/docs/game/VerificationRecords.md`가 정본이고, 결과 기록 폴더·측정 명령·관련 경로는 `AGENTS.md`에서 읽는다.
+
+- 테스트가 통과하고 이 단계의 `.meta`까지 커밋한 뒤에 잰다. 그 뒤 코드를 고쳤으면 재사용 조건을 다시 본다.
+- 재기 전에 현재 브랜치와 통합 브랜치(`origin/develop` 등)의 기록을 찾는다. 재사용 조건이 맞으면 다시 재지 않고 기록 경로를 PR에 적는다. 관련 경로가 바뀌었으면 맞는 기록을 변경 전 값으로 쓰고 변경 후만 잰다.
+- 새로 쟀으면 기록 파일 하나를 만들어 따로 커밋한다. 관련 경로에 커밋하지 않은 변경이 있거나 결과 기록 폴더가 정해져 있지 않으면 파일을 만들지 않고 PR에만 적는다.
+- 측정 명령이 없거나 기기·사람이 필요하면 재지 않고 PR에 "사람이 실행 필요"로 적는다.
+- 빌드 버전은 올리지 않는다. 통합 브랜치에서 담당이 올린다.
+
 `.meta` 처리:
 
 - 새 에셋·`.cs`의 `.meta`는 Unity 배치가 만든 것만 짝 파일과 함께 커밋한다. 손으로 만들거나 고치지 않는다. 서브에이전트가 새 `.cs`를 만들고 테스트를 돌리지 않았으면 `.meta`가 아직 없다. 메인이 이 단계 테스트 뒤 생긴 `.meta`를 커밋한다.
@@ -123,7 +133,7 @@ mobile-idle 저장소 ADR 0036(`docs/adr/0036-ci-by-pr-origin-and-scheduled-auto
 3. `gh pr create --draft --base <base에서 origin/을 뗀 브랜치>`로 연다(기본 `develop`). 본문은 작업 중인 저장소의 `.github/pull_request_template.md` 형식이다.
    - `<base>`가 `origin/develop`이 아니면, 요약 위 첫 줄에 `> #<앞 PR> 위에 쌓은 PR — 그 PR이 머지되면 base가 develop으로 바뀐다. 순서대로 머지한다`를 둔다.
    - **요약:** 에이전트 초안 2~3문장을 쓰고 첫 줄에 `> 요약 초안 — 사람이 다듬는다`를 둔다.
-   - **실행 결과:** 예) `scripts/unity-test.bat -Lane All: EditMode 전체 통과 · PlayMode 통과 · 플레이테스트 대기 · Backend 해당 없음 · Player 해당 없음`. 돌린 명령을 빼지 않는다(PR 본문 검사가 찾는다). AGENTS.md 테스트 실행 기준 표에서 이 변경이 PlayMode Backend·Addressables·Player 대상이면 "사람이 실행 필요"로 적는다.
+   - **실행 결과:** 예) `scripts/unity-test.bat -Lane All: EditMode 전체 통과 · PlayMode 통과 · 플레이테스트 대기 · Backend 해당 없음 · Player 해당 없음`. 돌린 명령을 빼지 않는다(PR 본문 검사가 찾는다). 끝에 테스트한 커밋(`git rev-parse --short HEAD`를 테스트 직전에 적어 둔 값)을 붙이고, 측정이 있으면 기록 파일 경로와 새로 쟀는지 재사용했는지를 적는다. AGENTS.md 테스트 실행 기준 표에서 이 변경이 PlayMode Backend·Addressables·Player 대상이면 "사람이 실행 필요"로 적는다.
    - **`<details>`:** 변경 요약, 리뷰 반영 내역과 남긴 judgement call, 테스트 실행 횟수와 고친 실패, 커밋에서 뺀 파일, 시작 전 변경 목록(로컬 테스트는 이 파일들이 있는 상태로 돌았다고 적는다). 푸터에 `Refs #<번호>`. `Closes`·`Fixes`는 PR 본문 검사가 막으므로 쓰지 않는다.
    - 끝에 시스템이 정한 PR attribution 줄.
 4. PR을 열면 Project `Status`를 `In review`로 바꾼다. PR 리뷰와 CI·사람 확인이 끝나면 머지한다.
@@ -133,7 +143,7 @@ mobile-idle 저장소 ADR 0036(`docs/adr/0036-ci-by-pr-origin-and-scheduled-auto
 한국어로 짧게:
 
 - PR URL, 브랜치, 커밋 수
-- 테스트 결과 한 줄
+- 테스트 결과 한 줄, 측정이 있으면 재사용·새 측정 여부와 기록 경로
 - 서브에이전트 실행 수(구현·수정)
 - 다음 할 일: PR 리뷰, (필요 시) 플레이테스트·요약 다듬기, 실행 결과의 "플레이테스트 대기"를 결과로 바꾸기, Ready for review, 머지, 이슈 닫기
 - 남긴 judgement call 수

@@ -84,6 +84,9 @@ Kit 규약과 다른 값은 반드시 이 표(또는 아래 커밋 표)에 적�
 | Optimization | 추적 시 `docs/.../optimization/` · 소규모면 — |
 | behavioral seam | 예: `Demo.unity` Play 또는 — |
 | 측정·「완료」제약 | (타이틀이 채움, 없으면 —) |
+| 결과 기록 폴더 | 예: `docs/project/results/` · 없으면 —. 정본 `unity-studio-kit/docs/game/VerificationRecords.md` |
+| 측정 명령·관련 경로 | 예: 측정 봇 명령 · 게임 규칙 스크립트, 시트 JSON, 측정 도구 경로 (없으면 —) |
+| 버전 올리는 담당 | `<이름 또는 역할>` — 통합 브랜치에서만 |
 | asmdef (Game 등) | `<…>` |
 | 공유 Core 패키지 id | `<com.example.core>` (없으면 —) |
 | 네임스페이스 루트 | `<…>` |

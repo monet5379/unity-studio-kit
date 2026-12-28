@@ -76,6 +76,9 @@ Refactoring 문서는 `architecture/`에 두지 않는다. `Architecture_*` 접�
 팀 횡단 예산·측정법인가?
   → optimization/ (Budgets, ProfilingPlaybook …)
 
+한 번 잰 측정값·플레이테스트 결과인가?
+  → 타이틀의 결과 기록 폴더 (VerificationRecords.md)
+
 지금 구조·계약인가?
   → architecture/Architecture_<Feature>.md
 ```

@@ -110,6 +110,7 @@ behavioral seam(어떤 씬 Play인지)은 타이틀 `AGENTS.md`에 적는다. �
 - Plan「확인」은 그 작업의 behavioral 완료 기준이다. 티켓에 그 기준을 적는 것은 허용한다. `Tests`·`QA`·수동 시나리오·`Test plan` 절은 사용자 요청 없이 만들지 않는다.
 - 스모크·QA 러너·「테스트해 보라」제안·실행은 사용자 명시 요청 전 금지다.
 - Build 중 asmdef 확인과 테스트 래퍼로 돌리는 관련 테스트는 한다. 이것은 QA 제안이 아니다.
+- 테스트·측정·플레이테스트의 구분, 결과 기록과 재사용, 빌드 버전 올림은 [VerificationRecords](VerificationRecords.md)를 따른다. 측정은 저장된 기록을 먼저 찾는다.
 
 ## Recovery
 

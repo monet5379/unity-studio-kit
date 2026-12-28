@@ -111,6 +111,8 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
+Before measuring a baseline, look for a recorded one. If the repo's `AGENTS.md` names a results folder (결과 기록 폴더), search it on the current branch and on the integration branch. Reuse a record as the known-good baseline only when it meets the reuse conditions in the Kit's `unity-studio-kit/docs/game/VerificationRecords.md` (재사용 판정): same command, no change in the relevant paths between the record's commit and the known-good commit, and for performance the same device, OS and build settings. Otherwise measure the known-good commit yourself. A record never replaces the Phase 1 loop: always measure the current, slow state.
+
 ## Phase 5: Fix + regression test
 
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
@@ -135,4 +137,5 @@ Required before declaring done:
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
+- [ ] For a measured regression, the after-fix result is saved as a new record if the repo has a results folder and the fix is committed; otherwise it is stated in the commit / PR message
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns

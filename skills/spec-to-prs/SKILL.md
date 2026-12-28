@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 이 스킬은 고르고, 순서를 정하고, 보고를 모으는 일만 한다. 하위 이슈 하나를 처리하는 절차는 [`issue-to-pr/SKILL.md`](../issue-to-pr/SKILL.md)다. `issue-to-pr`는 Skill로 부를 수 없으니, 하위 이슈마다 그 파일을 읽고 1~5단계를 따른다. 멈춤 조건, 서브에이전트 규칙, `.meta` 처리, PR 형식은 그 파일이 정본이다.
 
-이 스킬을 부른 것은, 대상으로 고른 하위 이슈 각각에 대해 `issue-to-pr`가 정한 일(브랜치, 커밋, 푸시, Draft PR, 라벨 변경, Unity CLI 테스트)을 해 달라는 명시 요청이다. 고르지 않은 이슈와 상위 이슈 자체의 라벨·상태는 손대지 않는다. 머지, Ready for review 전환, rebase, force-push는 하지 않는다.
+이 스킬을 부른 것은, 대상으로 고른 하위 이슈 각각에 대해 `issue-to-pr`가 정한 일(브랜치, 커밋, 푸시, Draft PR, 라벨 변경, Unity CLI 테스트, 이슈가 요구하는 측정)을 해 달라는 명시 요청이다. 고르지 않은 이슈와 상위 이슈 자체의 라벨·상태는 손대지 않는다. 머지, Ready for review 전환, rebase, force-push는 하지 않는다.
 
 ## 0. 시작
 

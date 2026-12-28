@@ -11,5 +11,6 @@
 | [ProjectSeparation.md](ProjectSeparation.md) | 개념 | asmdef·참조 방향 | Core · Game · Editor 경계와 이유 |
 | [Documentation.md](Documentation.md) | 참조 | 문서 작성·갱신 시 | 2분류 · Architecture 골격 · ADR · 설계 정본 · README 허브 · 위키 계약 |
 | [DevelopmentProcess.md](DevelopmentProcess.md) | 프로세스 | 진행·닫기 | 스킬 우선순위 · 티켓 트래커 · Verify · Record · Recovery |
+| [VerificationRecords.md](VerificationRecords.md) | 참조 | 측정·버전 올림 | 테스트·측정·플레이테스트 구분 · 빌드 버전 · 결과 기록과 재사용 |
 
 Cursor: [`.cursor/rules/game/`](../../.cursor/rules/game/) · 글쓰기: [`../common/WritingGuide.md`](../common/WritingGuide.md) · 공통 스킬: [`skills/`](../../skills/README.md) (`/mp-code-review`, `/codebase-design` 등) · Kit Unity 스킬: [unity-build-pipeline](../../.cursor/skills/unity-build-pipeline/SKILL.md)
