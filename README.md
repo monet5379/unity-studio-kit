@@ -48,6 +48,10 @@ profile: personal   # or game | prototype
 - 타이틀 전용 규칙은 프로젝트 쪽 `.cursor/rules/<title>/`에만 둔다.  
 - 나중에 버전 pin이 필요하면 submodule + junction으로 `common`과 해당 프로필만 붙일 수 있다.
 
+## 한 화면에서 보기
+
+`node scripts/build-viewer.mjs`를 실행하면 문서·규칙·스킬·템플릿을 모은 `kit-viewer.html`이 저장소 루트에 생긴다. 브라우저로 바로 열린다. 저장소에는 올리지 않으니, 문서를 고친 뒤에는 다시 실행한다.
+
 ## 구조
 
 ```text
@@ -57,7 +61,7 @@ unity-studio-kit/
 │   ├── rules/common|personal|game/
 │   └── skills/         ← Cursor Agent skill (DOTS·빌드)
 ├── skills/             ← 공통 스킬 정본 (Matt · Ponytail)
-├── scripts/            ← 스킬 정션 연결
+├── scripts/            ← 스킬 정션 연결 · 뷰어 생성
 └── templates/          ← AGENTS 복사본
 ```
 
