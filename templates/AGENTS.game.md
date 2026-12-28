@@ -33,9 +33,16 @@ Kit Assets·문서 관례: `unity-studio-kit/docs/game/AssetsLayout.md` · `Docu
 
 ## 에이전트가 지킬 것
 
+### 안전 (Kit 규칙을 읽지 못하는 도구도 지킨다)
+
+- 삭제: `cmd` 삭제 명령(`rmdir` · `rd` · `del` · `erase`) 금지. 저장소 루트와 저장소 밖은 지우지 않는다. 디렉터리·재귀 삭제는 경로를 보여 주고 확인을 받은 뒤에만 한다. 절차: `unity-studio-kit/docs/common/ShellSafety.md`
+- Git: 요청 없이 force push · hard reset · `git config` 변경 금지.
+- Unity 실행: 에디터가 닫혀 있을 때 아래 표의 테스트 래퍼만 실행한다. 빌드와 임의의 `-batchmode` 명령은 하지 않는다. 범위: `unity-studio-kit/docs/common/UnityCliAgent.md`
+- Claude Code를 쓰면 `unity-studio-kit/templates/claude/settings.json`을 `.claude/settings.json`에 합쳐 `.meta` 편집과 위험한 삭제를 도구로도 막는다.
+
 ### Unity / 에셋
 
-- `.meta` 생성·수정·삭제 금지.
+- `.meta` 내용을 손으로 만들거나 고치지 않음. 에셋을 옮기거나 지울 때는 `.meta`도 함께, 새 에셋은 Unity가 만든 `.meta`와 같은 커밋에.
 - 공유 Core UPM **소스·PackageCache** 직접 수정 금지 — manifest pin·소비 코드만.
 - `ThirdParty/` · `Plugins/` 직접 수정 금지 (어댑터만 `Project/Scripts/ThirdPartyAdapters/`).
 - 설계 `.md`는 Assets 밖.

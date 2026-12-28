@@ -1,6 +1,6 @@
 # Shell 삭제 안전
 
-personal · game 공통이다. 잘못된 Shell 삭제로 워크스페이스·형제 clone이 지워지지 않게, **허용된 삭제 절차만** 쓰게 한다.
+모든 프로필 공통이다. 잘못된 Shell 삭제로 워크스페이스·형제 clone이 지워지지 않게, **허용된 삭제 절차만** 쓰게 한다.
 
 에이전트 요약: [`.cursor/rules/common/shell-destructive-ops.mdc`](../../.cursor/rules/common/shell-destructive-ops.mdc)
 
@@ -81,10 +81,19 @@ Remove-Item -LiteralPath $target -Recurse -Force
 
 ## Unity / Git
 
-- `Assets/`(및 Addressables 등 에셋 트리) 아래 `.meta`는 Shell로 생성·수정·삭제하지 않는다.
-- 추적 중인 에셋/폴더 제거는 **`git rm`**(필요 시 `-r`)을 우선 검토한다. 에디터에서 지울 수 있으면 에디터를 우선한다.
+- `Assets/`(및 Addressables 등 에셋 트리) 아래 `.meta`는 Shell로 만들거나 고치지 않는다. 에셋과 `.meta` 중 한쪽만 옮기거나 지우지도 않는다.
+- 추적 중인 에셋/폴더 제거는 **`git rm`**(필요 시 `-r`)을 우선 검토하고, 짝이 되는 `.meta`를 함께 지정한다. 에디터에서 지울 수 있으면 에디터를 우선한다.
 - `Library/` · `Temp/` · `Logs/` 는 캐시라서 git 관점에서는 지워도 되는 축이다. 그래도 워크스페이스 하위 절대 경로 + 프리플라이트 + 사용자 확인은 같다. Unity가 잠근 파일은 실패할 수 있다. 실패하면 범위를 넓혀 다시 시도하지 않는다.
 - git으로 추적하는 일반 파일은 `git rm` / `git restore`를 Shell `Remove-Item`보다 우선한다.
+
+## 도구로 막기 (Claude Code)
+
+이 문서는 지침이라 에이전트가 어길 수 있다. Claude Code를 쓰는 프로젝트는 [`templates/claude/settings.json`](../../templates/claude/settings.json)을 `.claude/settings.json`으로 복사하거나 기존 파일에 합친다.
+
+- **거부:** 편집 도구로 `.meta` 만들기·고치기, `cmd` 삭제 명령
+- **매번 확인:** `rm`, `Remove-Item`
+
+명령 문자열을 비교하는 방식이라 `bash -c`처럼 감싼 명령은 놓칠 수 있다([권한 문서](https://code.claude.com/docs/en/permissions)). 위 절차를 대신하지 않고 한 겹 더 막는 용도이다. Cursor 등 다른 도구에는 적용되지 않는다.
 
 ## 대안
 

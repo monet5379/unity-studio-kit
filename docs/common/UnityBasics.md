@@ -6,7 +6,9 @@ personal · game 공통으로, 에셋·워크스페이스·커밋에서 **항상
 
 ## 에셋
 
-- `.meta` 생성·수정·삭제 금지 — Unity 에디터가 관리한다.
+- `.meta` 내용을 손으로 만들거나 고치지 않는다. Unity 에디터가 관리한다.
+- 에셋을 옮기거나 지울 때는 `.meta`도 **함께** 옮기고 지운다(에디터 또는 `git mv` · `git rm`). 에셋만 옮기면 Unity가 새 `.meta`를 만들어 그 에셋을 가리키던 참조가 끊긴다 ([Unity Asset Metadata](https://docs.unity3d.com/6000.3/Documentation/Manual/AssetMetadata.html)).
+- 새 에셋을 커밋할 때는 Unity가 만든 `.meta`를 같은 커밋에 넣는다. 아직 없으면 에디터나 테스트 래퍼가 만들 때까지 기다린다.
 - 씬·프리팹·ScriptableObject GUID를 임의로 바꾸지 않는다.
 - 설계·프로세스 `.md`는 `Assets/` 밖(`docs/` 등)에 둔다. Assets 안 README는 짧은 안내만.
 

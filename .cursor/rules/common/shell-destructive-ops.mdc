@@ -14,14 +14,14 @@ alwaysApply: true
 - `cmd /c rmdir` · `rd` · `del` · `erase` (플래그 무관). PowerShell에서 `cmd /c`로 삭제를 넘기는 형태 포함
 - 확인·워크스페이스 검증 없는 `rm -rf` / `Remove-Item -Recurse -Force`
 - 워크스페이스 밖, 워크스페이스 루트 자체, 드라이브 루트, `$Recycle.Bin`, 상위·형제 clone 루트, 휴지통 비우기
-- `Assets/` 아래 `.meta`를 Shell로 생성·수정·삭제
+- `Assets/` 아래 `.meta`를 Shell로 생성·수정하거나, 에셋과 `.meta` 중 한쪽만 이동·삭제
 
 ## Must
 
 - 절대 경로 + `-LiteralPath` (trailing `\` 금지). PowerShell 네이티브만
 - `GetFullPath`로 `..`를 정리한 경로가 현재 워크스페이스 **하위**인지 검사한 뒤 `Test-Path`. 정션·심볼릭 링크를 거치는 경로는 거부
 - 재귀·디렉터리 삭제는 채팅에서 사용자 확인 후 (`Read-Host`로 막지 않음)
-- 추적 에셋 제거는 `git rm`을 우선
+- 추적 에셋 제거는 `git rm`을 우선하고 짝이 되는 `.meta`를 함께 지정
 
 ## 한 줄
 

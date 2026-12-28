@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(**/*.meta)",
+      "Bash(cmd /c rmdir *)",
+      "Bash(cmd /c rd *)",
+      "Bash(cmd /c del *)",
+      "Bash(cmd /c erase *)",
+      "Bash(cmd //c rmdir *)",
+      "Bash(cmd //c rd *)",
+      "Bash(cmd //c del *)",
+      "Bash(cmd //c erase *)",
+      "PowerShell(cmd /c rmdir *)",
+      "PowerShell(cmd /c rd *)",
+      "PowerShell(cmd /c del *)",
+      "PowerShell(cmd /c erase *)"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "PowerShell(Remove-Item *)"
+    ]
+  }
+}

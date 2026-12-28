@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Unity / 에셋
 
-- `.meta` 생성·수정·삭제 금지 (Unity 에디터 관리)
+- `.meta` 내용을 손으로 만들거나 고치지 않음. 에셋을 옮기거나 지울 때는 `.meta`도 함께, 새 에셋은 Unity가 만든 `.meta`와 같은 커밋에
 - 설계 문서는 `Assets/` 밖 (`docs/` 등)
 - 씬·프리팹·ScriptableObject GUID 임의 변경 금지
 - 씬·프리팹·`[SerializeField]` 배선 정본은 에디터 YAML. Editor Setup으로 생성·수정·배선 금지 (`new GameObject` · `SerializedObject` 주입 · `[InitializeOnLoad]` · Setup 메뉴). 검증은 읽기만
