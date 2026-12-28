@@ -1,6 +1,6 @@
 # 커밋 메시지
 
-personal · game 공통으로, [Conventional Commits](https://www.conventionalcommits.org/) 형식과 **제목·본문 작성법**을 맞춘다.  
+모든 프로필 공통으로, [Conventional Commits](https://www.conventionalcommits.org/) 형식과 **제목·본문 작성법**을 맞춘다.  
 프로젝트마다 다른 **scope 목록·언어 override·패치노트 경로**는 이 문서에 두지 않고, 각 repo `AGENTS.md`에 적는다.
 
 에이전트 요약: [`.cursor/rules/common/commit-messages.mdc`](../../.cursor/rules/common/commit-messages.mdc)  

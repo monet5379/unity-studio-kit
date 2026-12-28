@@ -18,7 +18,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 | **D** | 위험·누락 | Must not 위반 유도, 안전 레일(`.meta`·Shell) 구멍, dead link |
 | **—** | 해당 없음 | 이번 평가 범위 밖 (선택 문서·미사용 프로필) |
 
-블록별 **세부 질문 (예/아니오)** — 하나라도 «아니오»면 등급을 한 단계 내립니다.
+블록별 **세부 질문 (예/아니오)** — 하나라도 «아니오»면 등급을 한 단계 내린다.
 
 1. Must / Must not이 판단 가능한가 (모호한 «적절히»만 있지 않은가)
 2. `.mdc`가 docs 전문을 복제하지 않고, 링크가 살아 있는가
@@ -41,7 +41,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 
 | ID | 정본 · 규칙 | 등급 | 메모 |
 |----|-------------|------|------|
-| 1.1 | [README.md](../../README.md) — 3층·멀티 루트·skill 위치 | | |
+| 1.1 | [README.md](../../README.md) — 네 층·멀티 루트·skill 위치 | | |
 | 1.2 | [docs/common/README.md](README.md) — common 목록 | | |
 | 1.3 | [templates/README.md](../../templates/README.md) · `AGENTS.*.md` — override · 복사 후 Kit 참조 유효 | | |
 

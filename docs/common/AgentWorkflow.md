@@ -1,6 +1,6 @@
 # 에이전트 워크플로
 
-personal · game 공통으로, 에이전트가 **어디까지 손대고 어떻게 최소로 고칠지**를 정한다. 
+모든 프로필 공통으로, 에이전트가 **어디까지 손대고 어떻게 최소로 고칠지**를 정한다. 
 프로필별 Plan·Architecture 무게는 personal / game 문서를 따른다.
 
 규칙: [`agent-scope.mdc`](../../.cursor/rules/common/agent-scope.mdc)

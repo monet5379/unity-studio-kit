@@ -1,6 +1,6 @@
 # docs/common
 
-personal · game **양쪽**에 쓰는 정본이다. 프로필 차이는 `docs/personal/` · `docs/game/`을 본다.  
+**모든 프로필**(personal · game · prototype)에 쓰는 정본이다. Unity·C# 문서는 Unity를 쓰지 않는 prototype에는 해당하지 않는다. 프로필 차이는 `docs/personal/` · `docs/game/` · `docs/prototype/`을 본다.  
 문서를 추가·수정할 때는 [WritingGuide.md](WritingGuide.md)를 따른다.
 
 | 문서 | 유형 | 적용 | 내용 |
