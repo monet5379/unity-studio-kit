@@ -65,4 +65,5 @@ public readonly struct Foo
 ## hot path
 
 - `Update` / `FixedUpdate` / 빈번한 루프: LINQ·불필요한 문자열 할당·박싱·반복 `GetComponent<T>()` 금지
-- `GetComponent`: `Awake` 또는 지연 캐싱 (`??=`)
+- `GetComponent`: `Awake` 또는 지연 캐싱 (`if (_x == null) _x = GetComponent<T>();`)
+- `UnityEngine.Object` 파생 타입에는 `??` · `??=` · `?.`를 쓰지 않는다. 파괴된 객체를 null로 보지 않아 그대로 통과한다. `== null`로 비교한다 ([Unity Object](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Object.html))
