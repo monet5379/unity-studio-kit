@@ -1,6 +1,6 @@
 # CI / headless 빌드 스크립트 (Unity 6 LTS)
 
-`unity-build-pipeline` 상세: CLI 인자·플랫폼 전환·버전 스탬프·올바른 exit code를 주는
+`unity-build-pipeline` 상세: CLI 인자·플랫폼 지정·버전 스탬프·올바른 exit code를 주는
 재사용 Editor 빌드 스크립트이다. `BuildPipeline.BuildPlayer`와 에디터 커맨드라인 인자를
 기준으로 한다.
 
@@ -17,28 +17,19 @@ using UnityEngine;
 
 public static class CIBuild
 {
-    // 호출 예: -executeMethod CIBuild.Run -buildTarget Win64 -out Builds/Game.exe -version 1.2.3
+    // 호출 예: -executeMethod CIBuild.Run -buildTarget win64 -out Builds/Game.exe -buildVersion 1.2.3
     public static void Run()
     {
         string[] args = Environment.GetCommandLineArgs();
 
-        string targetArg = ArgValue(args, "-buildTarget", "Win64");
         string outPath   = ArgValue(args, "-out", "Builds/Game.exe");
-        string version   = ArgValue(args, "-version", PlayerSettings.bundleVersion);
+        string version   = ArgValue(args, "-buildVersion", PlayerSettings.bundleVersion);
         bool   dev       = args.Contains("-dev");
 
-        BuildTarget target = targetArg switch
-        {
-            "Win64" => BuildTarget.StandaloneWindows64,
-            "Mac"   => BuildTarget.StandaloneOSX,
-            "Linux" => BuildTarget.StandaloneLinux64,
-            "Android" => BuildTarget.Android,
-            _ => throw new ArgumentException($"Unknown -buildTarget {targetArg}")
-        };
-
-        // active target을 바꿔 해당 플랫폼 define·에셋이 쓰이게 함
-        EditorUserBuildSettings.SwitchActiveBuildTarget(
-            BuildPipeline.GetBuildTargetGroup(target), target);
+        // 타깃은 Unity가 시작할 때 -buildTarget으로 정해진다. 빠지면 엉뚱한 플랫폼을 빌드하므로 막는다
+        if (!args.Contains("-buildTarget"))
+            throw new ArgumentException("-buildTarget is required");
+        BuildTarget target = EditorUserBuildSettings.activeBuildTarget;
 
         PlayerSettings.bundleVersion = version;
 
@@ -79,11 +70,11 @@ public static class CIBuild
 ## CI에서 호출
 
 ```bash
-# -quit로 에디터 종료; 메서드 안 EditorApplication.Exit로 exit code를 확실히 맞춤
+# 메서드 안 EditorApplication.Exit가 에디터를 종료하고 exit code를 정한다
 Unity -batchmode -nographics \
   -projectPath "$CI_PROJECT_DIR" \
   -executeMethod CIBuild.Run \
-  -buildTarget Win64 -out "Builds/Win/Game.exe" -version "1.2.$BUILD_NUMBER" \
+  -buildTarget win64 -out "Builds/Win/Game.exe" -buildVersion "1.2.$BUILD_NUMBER" \
   -logFile - || exit 1
 ```
 
@@ -107,7 +98,9 @@ public static void BuildContent()
 
 ## 주의
 
-- `SwitchActiveBuildTarget`은 시간이 걸리고 reimport를 유발한다. 타깃당 한 번만.
+- 배치 모드에서는 [`SwitchActiveBuildTarget`](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/EditorUserBuildSettings.SwitchActiveBuildTarget.html)을 쓸 수 없다. `-buildTarget`으로 정하고, 플랫폼마다 에디터를 따로 실행한다.
+- `-buildTarget` 값은 [명령줄 인자 문서](https://docs.unity3d.com/6000.3/Documentation/Manual/EditorCommandLineArguments.html)의 이름(`win64` · `osxuniversal` · `linux64` · `android` 등)을 쓴다.
+- 커스텀 인자 이름은 Unity 인자와 겹치지 않게 한다. `-version`은 에디터 버전만 출력하고 끝나는 Unity 인자이다.
 - `Environment.GetCommandLineArgs()`에는 Unity 자체 플래그도 포함된다. 커스텀 키만 매칭한다.
 - 빌드 서버에 플랫폼 모듈(IL2CPP 툴체인, Android SDK/NDK 등)이 없으면 늦게 툴체인 에러로 실패한다.
 - 타이틀 `AGENTS.md`에 Unity 루트·프록시 타깃(예: Switch → Win64)이 있으면 샘플 경로·타깃보다 **프로젝트가 이긴다**.
