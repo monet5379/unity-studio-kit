@@ -52,7 +52,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 | ID | `.mdc` | `docs/` 정본 | 등급 | 메모 |
 |----|--------|--------------|------|------|
 | 2.1 | [agent-scope.mdc](../../.cursor/rules/common/agent-scope.mdc) | [AgentWorkflow.md](AgentWorkflow.md) §스코프 | | |
-| 2.2 | (프로젝트) `.cursor/skills/ponytail/` | AgentWorkflow §포니테일·§검증 | | |
+| 2.2 | [ponytail](../../skills/ponytail/SKILL.md) | AgentWorkflow §포니테일·§검증 | | |
 | 2.3 | [unity-basics.mdc](../../.cursor/rules/common/unity-basics.mdc) | [UnityBasics.md](UnityBasics.md) | | |
 | 2.4 | [shell-destructive-ops.mdc](../../.cursor/rules/common/shell-destructive-ops.mdc) | [ShellSafety.md](ShellSafety.md) | | |
 | 2.5 | [unity-cli-agent.mdc](../../.cursor/rules/common/unity-cli-agent.mdc) | [UnityCliAgent.md](UnityCliAgent.md) | | |
@@ -103,11 +103,10 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 
 | ID | skill | 등급 | 메모 |
 |----|-------|------|------|
-| 5.1 | 타이틀 `.agents/skills/code-review` — Standards / Spec (Kit 중복 없음) | | |
-| 5.2 | 타이틀 `.agents/skills/codebase-design` | | |
-| 5.3 | 타이틀 `.agents/skills/improve-codebase-architecture` — **호출 전용** | | |
-| 5.4 | [unity-build-pipeline](../../.cursor/skills/unity-build-pipeline/SKILL.md) | | |
-| 5.∑ | DevelopmentProcess · game-profile · code-review의 Verify/Design/리뷰 **용어 일치** | | |
+| 5.1 | [mp-code-review](../../skills/mp-code-review/SKILL.md) — Standards / Spec | | |
+| 5.2 | [codebase-design](../../skills/codebase-design/SKILL.md) | | |
+| 5.3 | [unity-build-pipeline](../../.cursor/skills/unity-build-pipeline/SKILL.md) | | |
+| 5.∑ | DevelopmentProcess · game-profile · mp-code-review의 Verify/Design/리뷰 **용어 일치** | | |
 
 ---
 

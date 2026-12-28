@@ -2,10 +2,10 @@
 
 ## DietrichGebert/ponytail
 
-Kit does **not** ship ponytail under `.cursor/rules/` or `.cursor/skills/`.
-Projects may vendor `.cursor/skills/ponytail/` from
-[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-(Cursor ruleset), used under the MIT License. Human summary:
+`skills/ponytail*/` and `skills/ponytail-locale-ko.md` are adapted from
+[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), used
+under the MIT License. This Kit adds Korean output rules and Unity Kit project
+rules. Projects link these skills instead of copying them. Human summary:
 `docs/common/AgentWorkflow.md` §포니테일.
 
 MIT License
@@ -101,14 +101,15 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-## mattpocock/skills — engineering (code-review, codebase-design, improve-codebase-architecture)
+## mattpocock/skills
 
-These engineering skills are **not** shipped under Kit `.cursor/skills/`. Game
-titles vendor and adapt them in **`.agents/skills/`** from
+The Matt Pocock skills under `skills/` (`ask-matt`, `codebase-design`,
+`diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `handoff`,
+`implement`, `mp-code-review`, `setup-matt-pocock-skills`, `tdd`, `to-spec`,
+`to-tickets`) come from
 [mattpocock/skills](https://github.com/mattpocock/skills), used under the MIT
-License. Typical title adaptations: Korean prose, Unity Kit spec/standards
-sources (Architecture / Plan / README), local issue tracker, Unity smell
-suppressions, chat-card architecture review instead of default HTML.
+License. `code-review` is renamed to `mp-code-review`. Projects link these
+skills instead of copying them; a title may keep its own adapted copy.
 
 MIT License
 

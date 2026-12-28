@@ -38,7 +38,7 @@ alwaysApply: true
 
 ## Build (선택)
 
-- 최소 diff·YAGNI는 프로젝트 `.cursor/skills/ponytail/` — 필요할 때 `/ponytail`. 사람용 요약: [`AgentWorkflow.md`](../../../docs/common/AgentWorkflow.md) §포니테일.
+- 최소 diff·YAGNI는 공통 스킬 `/ponytail` — 필요할 때 호출. 사람용 요약: [`AgentWorkflow.md`](../../../docs/common/AgentWorkflow.md) §포니테일.
 
 ## 문서
 

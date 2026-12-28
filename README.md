@@ -87,7 +87,7 @@ personal / game은 `alwaysApply: false` — `profile:`에 맞는 것만 따른�
 [MIT](LICENSE) © 2026 Seunghyeon
 
 제3자 ([`NOTICE`](NOTICE)):
-- 포니테일(프로젝트 선택) — [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT)
+- 포니테일 스킬 — [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT)
 - 글쓰기 가이드 — [toss/technical-writing](https://github.com/toss/technical-writing) (CC BY-NC-SA 4.0) · AI 초안 문체 — [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) (MIT)
 - 빌드 skill — [gamedev-skills/awesome-gamedev-agent-skills — unity-build-pipeline](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-build-pipeline) (Apache-2.0)
 - 리뷰·Design·아키텍처 스킬 — [mattpocock/skills](https://github.com/mattpocock/skills) (MIT)

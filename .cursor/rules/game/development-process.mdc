@@ -15,13 +15,13 @@ alwaysApply: false
 | 여러 세션 | `/to-spec` → `/to-tickets` → 티켓마다 `/implement` |
 | 한 창 | 그 창에서 `/implement` |
 | 버그 | `/diagnosing-bugs` |
-| 구현을 닫기 직전 | `/code-review` |
+| 구현을 닫기 직전 | `/mp-code-review` |
 
 티켓으로 나눈 `/implement`만 새 컨텍스트이다. 커밋은 타이틀 `AGENTS.md`를 따른다.
 
 ## 우선순위
 
-`AGENTS.md` override → 타이틀 오버레이(예: `docs/plan/tickets/README.md`) → `.agents/skills/` → Kit game → Kit common. 같은 이름 스킬은 타이틀 `.agents/skills/`. 스킬 루트는 이 경로만이고 override로 바꾸지 않는다. Kit 본문은 타이틀에서 수정하지 않음.
+`AGENTS.md` override → 타이틀 오버레이(예: `docs/plan/tickets/README.md`) → 타이틀이 직접 둔 스킬 → Kit 공통 스킬([`skills/`](../../../skills/README.md)) → Kit game → Kit common. 공통 스킬은 복사하지 않고 정션으로 연결한다. Kit 본문은 타이틀에서 수정하지 않음.
 
 ## Issue tracker
 
@@ -36,7 +36,7 @@ alwaysApply: false
 - 착수: 티켓 이슈가 있으면 `Status = Ready` · Type 지정 · 라벨 `ready-for-agent`
 - DoD: Verify 통과. 구조가 바뀌었으면 Record. 티켓 이슈가 있으면 `Status = Done` 후 닫기
 - Build: 테스트 코드와 관련 테스트 통과까지. 에디터가 닫혀 있으면 테스트 래퍼로 red/green을 직접 확인한다. 실행할 수 없으면 미실행으로 적고 Build를 닫되, 통과로 쓰지 않는다
-- `/implement` 종료 = `/code-review`
+- `/implement` 종료 = `/mp-code-review`
 - **static** — 코드·문서·asmdef 리뷰
 - **behavioral** — Plan「확인」(그 작업의 완료 기준)·런타임. 코드 리뷰만으로 pass 금지. 판정은 테스트 래퍼 결과 또는 사용자가 넘긴 실행 결과. Play 확인은 사용자 결과만
 - Record는 구조·계약이 바뀔 때만. 해당 Architecture·설계 정본·Plan. 바뀐 페이지만. 티켓 이슈는 `Status = Done` 후 닫기. archive는 스펙 이슈를 닫기
