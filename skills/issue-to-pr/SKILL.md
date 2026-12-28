@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # 이슈 → PR
 
-사용법: `/issue-to-pr <이슈 번호>`. 받은 번호는 늘 티켓 하나로 다룬다. 상위(스펙) 이슈의 하위 이슈를 한꺼번에 진행하려면 [`/spec-to-prs`](../spec-to-prs/SKILL.md)를 쓴다. 결정과 이유는 [ADR 0053](../../../docs/adr/0053-issue-to-pr-pipeline-and-local-test-runs.md) · [ADR 0059](../../../docs/adr/0059-spec-to-prs-skill-and-stacked-sub-issues.md)이다.
+사용법: `/issue-to-pr <이슈 번호>`. 받은 번호는 늘 티켓 하나로 다룬다. 상위(스펙) 이슈의 하위 이슈를 한꺼번에 진행하려면 [`/spec-to-prs`](../spec-to-prs/SKILL.md)를 쓴다. 결정과 이유는 mobile-idle 저장소의 ADR 0053(`docs/adr/0053-issue-to-pr-pipeline-and-local-test-runs.md`) · ADR 0059(`docs/adr/0059-spec-to-prs-skill-and-stacked-sub-issues.md`)에 있다.
 
 흐름에서 이 스킬이 맡는 곳은 PR 생성까지다. 그 뒤 PR 리뷰와 CI, 사람 확인을 거쳐 머지한다.
 
@@ -101,7 +101,7 @@ git switch -c issue/<번호>-<slug> <base>
 
 ## 4. 로컬 테스트
 
-[ADR 0036](../../../docs/adr/0036-ci-by-pr-origin-and-scheduled-auto-branch.md)의 요청 PR 로컬 확인을 에이전트가 한다. 에디터 Test Runner 결과는 쓰지 않는다. 전체 테스트는 메인이 돌린다. 서브에이전트가 긴 명령을 어디까지 기다리는지 확인되지 않았다.
+mobile-idle 저장소 ADR 0036(`docs/adr/0036-ci-by-pr-origin-and-scheduled-auto-branch.md`)의 요청 PR 로컬 확인을 에이전트가 한다. 에디터 Test Runner 결과는 쓰지 않는다. 전체 테스트는 메인이 돌린다. 서브에이전트가 긴 명령을 어디까지 기다리는지 확인되지 않았다.
 
 1. 0단계 7번처럼 프로젝트를 잡은 프로세스를 다시 본다.
 2. `scripts\unity-test.bat -Lane All`을 돌리고 끝나기를 기다린다(레인마다 기본 timeout 900초, 두 레인이면 최대 30분). 셸 도구의 대기 시간을 그만큼 주거나, 백그라운드로 돌리고 끝을 확인한다. 결과 요약의 `Failures`만 읽고, 원인이 안 보일 때만 `project/mobile-idle/Logs/UnityCli/`의 XML·로그를 연다.
@@ -120,7 +120,7 @@ git switch -c issue/<번호>-<slug> <base>
 
 1. 푸시 직전에 현재 브랜치가 `issue/<번호>-<slug>`인지 다시 확인한다.
 2. `git push -u origin issue/<번호>-<slug>`.
-3. `gh pr create --draft --base <base에서 origin/을 뗀 브랜치>`로 연다(기본 `develop`). 본문은 [`.github/pull_request_template.md`](../../../.github/pull_request_template.md) 형식이다.
+3. `gh pr create --draft --base <base에서 origin/을 뗀 브랜치>`로 연다(기본 `develop`). 본문은 작업 중인 저장소의 `.github/pull_request_template.md` 형식이다.
    - `<base>`가 `origin/develop`이 아니면, 요약 위 첫 줄에 `> #<앞 PR> 위에 쌓은 PR — 그 PR이 머지되면 base가 develop으로 바뀐다. 순서대로 머지한다`를 둔다.
    - **요약:** 에이전트 초안 2~3문장을 쓰고 첫 줄에 `> 요약 초안 — 사람이 다듬는다`를 둔다.
    - **실행 결과:** 예) `scripts/unity-test.bat -Lane All: EditMode 전체 통과 · PlayMode 통과 · 플레이테스트 대기 · Backend 해당 없음 · Player 해당 없음`. 돌린 명령을 빼지 않는다(PR 본문 검사가 찾는다). AGENTS.md 테스트 실행 기준 표에서 이 변경이 PlayMode Backend·Addressables·Player 대상이면 "사람이 실행 필요"로 적는다.

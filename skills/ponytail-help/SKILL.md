@@ -13,7 +13,7 @@ license: MIT
 
 Display this card when invoked. One-shot; do not change mode or write flag files. **카드 전체를 한국어로** 표시([ponytail-locale-ko.md](../ponytail-locale-ko.md)).
 
-**이 저장소 설치:** [ponytail](https://github.com/DietrichGebert/ponytail) 스킬 6종을 `.cursor/skills/ponytail/` 번들에 복사 — upstream 플러그인·훅 아님. [README.md](../README.md). [`AGENTS.md`](../../../../AGENTS.md) + Kit C# 규칙이 ponytail 위에 적용됨. **답변 언어:** [ponytail-locale-ko.md](../ponytail-locale-ko.md).
+**이 저장소 설치:** [ponytail](https://github.com/DietrichGebert/ponytail) 스킬 6종을 `.cursor/skills/ponytail/` 번들에 복사 — upstream 플러그인·훅 아님. [README.md](../README.md). 프로젝트 루트 `AGENTS.md` + Kit C# 규칙이 ponytail 위에 적용됨. **답변 언어:** [ponytail-locale-ko.md](../ponytail-locale-ko.md).
 
 ## 레벨
 
@@ -36,7 +36,7 @@ Display this card when invoked. One-shot; do not change mode or write flag files
 | **ponytail-gain** | `/ponytail-gain` | upstream 벤치 점수판(이 repo 실측 아님). |
 | **ponytail-help** | `/ponytail-help` | 이 카드. |
 
-커밋 요청 시: Kit `unity-studio-kit/docs/common/CommitMessages.md` + [`AGENTS.md`](../../../../AGENTS.md) §커밋.
+커밋 요청 시: Kit `unity-studio-kit/docs/common/CommitMessages.md` + 프로젝트 루트 `AGENTS.md` §커밋.
 
 **Cursor:** 스킬 이름 또는 `/ponytail-review` 등 입력; 프로젝트에서 스킬 활성화. 서브에이전트는 레벨·스킬을 다시 불러주지 않으면 ponytail 미적용일 수 있음.
 

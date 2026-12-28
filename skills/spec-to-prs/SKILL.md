@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # 스펙 → PR 여러 개
 
-사용법: `/spec-to-prs <상위 이슈 번호>`. 결정과 이유는 [ADR 0057](../../../docs/adr/0057-issue-to-pr-parent-issue-mode.md) · [ADR 0059](../../../docs/adr/0059-spec-to-prs-skill-and-stacked-sub-issues.md)이다.
+사용법: `/spec-to-prs <상위 이슈 번호>`. 결정과 이유는 mobile-idle 저장소의 ADR 0057(`docs/adr/0057-issue-to-pr-parent-issue-mode.md`) · ADR 0059(`docs/adr/0059-spec-to-prs-skill-and-stacked-sub-issues.md`)에 있다.
 
 이 스킬은 고르고, 순서를 정하고, 보고를 모으는 일만 한다. 하위 이슈 하나를 처리하는 절차는 [`issue-to-pr/SKILL.md`](../issue-to-pr/SKILL.md)다. `issue-to-pr`는 Skill로 부를 수 없으니, 하위 이슈마다 그 파일을 읽고 1~5단계를 따른다. 멈춤 조건, 서브에이전트 규칙, `.meta` 처리, PR 형식은 그 파일이 정본이다.
 

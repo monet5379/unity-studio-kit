@@ -18,7 +18,7 @@ This is a report the user asked for; give it in full. Change no code.
 
 - **Scope paths:** `project/mobile-idle/Assets/Project/Scripts/`, `Assets/Framework/Scripts/`, related `Assets/Project/Tests/`, data under `Assets/Addressables/` when relevant.
 - **Load assumption (default):** mobile idle session — progress boot, idle tick / auto battle, currency/upgrade, GameMain HUD and page tabs; editor Play from `GameSplash` as proxy.
-- **Standards:** [`AGENTS.md`](../../../../AGENTS.md), Kit `unity-studio-kit/docs/common/Csharp.md`, commit style if the diff touches git history.
+- **Standards:** project root `AGENTS.md`, Kit `unity-studio-kit/docs/common/Csharp.md`, commit style if the diff touches git history.
 - **Domain docs:** if the change touches save, progress boot, economy, UI shell — spot-check matching `docs/project/` or `docs/studio/` Architecture for contradictions (code wins on mismatch, but report doc drift).
 ## 1. Understand first
 

@@ -52,10 +52,12 @@ profile: personal   # or game | prototype
 
 ```text
 unity-studio-kit/
-├── docs/common|personal|game/
+├── docs/common|personal|game|prototype/
 ├── .cursor/
 │   ├── rules/common|personal|game/
 │   └── skills/         ← Cursor Agent skill (DOTS·빌드)
+├── skills/             ← 공통 스킬 정본 (Matt · Ponytail)
+├── scripts/            ← 스킬 정션 연결
 └── templates/          ← AGENTS 복사본
 ```
 

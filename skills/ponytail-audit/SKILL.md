@@ -22,7 +22,7 @@ One-shot report; change no code.
 - **Ignore for deep read:** `Library/`, `Temp/`, `Logs/`, build outputs, PackageCache unless user asks.
 ## 1. Map first
 
-- Read `README.md`, [`docs/project/README.md`](../../../../docs/project/README.md), framework base [`Architecture_FrameworkBase`](../../../../docs/studio/architecture/Architecture_FrameworkBase.md) if relevant.
+- In the mobile-idle repo, read `README.md`, `docs/project/README.md`, framework base `docs/studio/architecture/Architecture_FrameworkBase.md` if relevant.
 - Entry points: splash → boot → GameMain, progress bootstrap, save pipeline, major HUD/page flows.
 - Trace highest-cost paths: idle tick, currency recompute, Addressables load, save read/write, HUD refresh.
 - Big tree: go deep where mistakes cost the most; say what you did not read.
