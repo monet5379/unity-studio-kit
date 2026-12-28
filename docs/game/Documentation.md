@@ -93,8 +93,8 @@ ADR 규칙은 이 절에만 둔다. Kit 기본은 **Architecture**와 타이틀 
 | 무엇을 담나 | **지금** 구조·경계·불변조건 | **왜** 이 선택을 했는지 |
 | 언제 쓰나 | 구현·경계가 바뀔 때 | 되돌리기 어렵고, 맥락 없으면 놀랍고, 대안이 있었을 때 |
 
-- `docs/adr/`와 `CONTEXT.md`는 Kit가 만들지 않는다. 타이틀에 domain-modeling 스킬(`.agents/skills/`)이 있을 때만 타이틀 repo에 lazy로 생기고, 폴더는 첫 ADR 때 만든다.
-- 타이틀에 `docs/adr/` · `CONTEXT.md`가 있으면 작업 전 해당 영역 ADR을 읽는다. 작성·형식은 타이틀 `docs/agents/domain.md`와 `.agents/skills/domain-modeling/`(`ADR-FORMAT`)을 따른다.
+- `docs/adr/`와 `GLOSSARY.md`는 Kit가 만들지 않는다. 타이틀에 domain-modeling 스킬이 연결되어 있을 때만 타이틀 repo에 lazy로 생기고, 폴더는 첫 ADR 때 만든다.
+- 타이틀에 `docs/adr/` · `GLOSSARY.md`(예전 이름 `CONTEXT.md`)가 있으면 작업 전 해당 영역 ADR을 읽는다. 작성·형식은 타이틀 `docs/agents/domain.md`와 [`domain-modeling`](../../skills/domain-modeling/SKILL.md) 스킬의 `ADR-FORMAT`을 따른다.
 - ADR은 짧아도 된다. 한 단락으로 “무엇을, 왜”만 적어도 충분하다.
 - Investigation은 아직 열린 질문, ADR은 이미 닫힌 결정이다.
 - ADR이 없는 타이틀은 구조적 거절·주의를 Architecture **불변조건과 주의점**에 한 줄로 남긴다.

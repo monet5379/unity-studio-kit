@@ -36,6 +36,12 @@ Unity 본편(`<MainRepo>`)의 게임 규칙·밸런스를 구현 전에 검증�
 - **밸런스 측정:** `docs/measurement.md` · `scripts/measure-bot.mjs`
 - **데이터:** `scripts/sheets2json.bat` · `js/game/data.js`
 
+## 안전 (Kit 규칙을 읽지 못하는 도구도 지킨다)
+
+- 삭제: `cmd` 삭제 명령(`rmdir` · `rd` · `del` · `erase`) 금지. 저장소 루트와 저장소 밖은 지우지 않는다. 디렉터리·재귀 삭제는 경로를 보여 주고 확인을 받은 뒤에만 한다. 절차: `unity-studio-kit/docs/common/ShellSafety.md`
+- Git: 요청 없이 force push · hard reset · `git config` 변경 금지.
+- Claude Code를 쓰면 `unity-studio-kit/templates/claude/settings.json`을 `.claude/settings.json`에 합쳐 `.meta` 편집과 위험한 삭제를 도구로도 막는다.
+
 ## 커밋
 
 - 사용자가 명시적으로 요청할 때만 커밋한다(또는 이슈·PR 워크플로우의 `issue/*` 브랜치 작업 시 Kit `CommitMessages.md` 준수).

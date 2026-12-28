@@ -13,7 +13,7 @@ alwaysApply: false
 
 - 스모크·QA 러너·「테스트해 보라」후속 제안 금지
 - 요청 없이 PR/완료 응답에 Test plan 섹션 넣지 않음
-- 관련 asmdef 컴파일 등 최소 기술 확인은 가능 — 별도 QA 단계로 **제안하지 않음**
+- 관련 asmdef 확인과 테스트 래퍼로 돌리는 관련 테스트는 Build의 일부이다. 요청 없이 해도 된다 ([`unity-cli-agent.mdc`](../common/unity-cli-agent.mdc)). 별도 QA 단계로 **제안하지 않음**
 
 ## Plan
 
@@ -22,7 +22,7 @@ alwaysApply: false
 
 ## 예외
 
-- 사용자가 검증·스모크·QA·Test plan을 **명시 요청** — Shell Unity는 [`../common/unity-cli-agent.mdc`](../common/unity-cli-agent.mdc) · [UnityCliAgent.md](../../../docs/common/UnityCliAgent.md) (래퍼 **안내**만; 사용자 로컬 실행)
+- 사용자가 검증·스모크·QA·Test plan을 **명시 요청** — Shell Unity는 [`../common/unity-cli-agent.mdc`](../common/unity-cli-agent.mdc) · [UnityCliAgent.md](../../../docs/common/UnityCliAgent.md) (테스트 래퍼 외에는 **안내**만; 사용자 로컬 실행)
 - 사용자가 **PR 생성**을 명시 요청 → PR 본문 Test plan 가능
 - 작업 자체가 QA·러너 **구현**인 경우
 

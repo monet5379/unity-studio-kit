@@ -18,7 +18,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 | **D** | 위험·누락 | Must not 위반 유도, 안전 레일(`.meta`·Shell) 구멍, dead link |
 | **—** | 해당 없음 | 이번 평가 범위 밖 (선택 문서·미사용 프로필) |
 
-블록별 **세부 질문 (예/아니오)** — 하나라도 «아니오»면 등급을 한 단계 내립니다.
+블록별 **세부 질문 (예/아니오)** — 하나라도 «아니오»면 등급을 한 단계 내린다.
 
 1. Must / Must not이 판단 가능한가 (모호한 «적절히»만 있지 않은가)
 2. `.mdc`가 docs 전문을 복제하지 않고, 링크가 살아 있는가
@@ -41,7 +41,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 
 | ID | 정본 · 규칙 | 등급 | 메모 |
 |----|-------------|------|------|
-| 1.1 | [README.md](../../README.md) — 3층·멀티 루트·skill 위치 | | |
+| 1.1 | [README.md](../../README.md) — 네 층·멀티 루트·skill 위치 | | |
 | 1.2 | [docs/common/README.md](README.md) — common 목록 | | |
 | 1.3 | [templates/README.md](../../templates/README.md) · `AGENTS.*.md` — override · 복사 후 Kit 참조 유효 | | |
 
@@ -52,7 +52,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 | ID | `.mdc` | `docs/` 정본 | 등급 | 메모 |
 |----|--------|--------------|------|------|
 | 2.1 | [agent-scope.mdc](../../.cursor/rules/common/agent-scope.mdc) | [AgentWorkflow.md](AgentWorkflow.md) §스코프 | | |
-| 2.2 | (프로젝트) `.cursor/skills/ponytail/` | AgentWorkflow §포니테일·§검증 | | |
+| 2.2 | [ponytail](../../skills/ponytail/SKILL.md) | AgentWorkflow §포니테일·§검증 | | |
 | 2.3 | [unity-basics.mdc](../../.cursor/rules/common/unity-basics.mdc) | [UnityBasics.md](UnityBasics.md) | | |
 | 2.4 | [shell-destructive-ops.mdc](../../.cursor/rules/common/shell-destructive-ops.mdc) | [ShellSafety.md](ShellSafety.md) | | |
 | 2.5 | [unity-cli-agent.mdc](../../.cursor/rules/common/unity-cli-agent.mdc) | [UnityCliAgent.md](UnityCliAgent.md) | | |
@@ -103,12 +103,10 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 
 | ID | skill | 등급 | 메모 |
 |----|-------|------|------|
-| 5.1 | 타이틀 `.agents/skills/code-review` — Standards / Spec (Kit 중복 없음) | | |
-| 5.2 | 타이틀 `.agents/skills/codebase-design` | | |
-| 5.3 | 타이틀 `.agents/skills/improve-codebase-architecture` — **호출 전용** | | |
-| 5.4 | [unity-ecs-patterns](../../.cursor/skills/unity-ecs-patterns/SKILL.md) | | |
-| 5.5 | [unity-build-pipeline](../../.cursor/skills/unity-build-pipeline/SKILL.md) | | |
-| 5.∑ | DevelopmentProcess · game-profile · code-review의 Verify/Design/리뷰 **용어 일치** | | |
+| 5.1 | [mp-code-review](../../skills/mp-code-review/SKILL.md) — Standards / Spec | | |
+| 5.2 | [codebase-design](../../skills/codebase-design/SKILL.md) | | |
+| 5.3 | [unity-build-pipeline](../../.cursor/skills/unity-build-pipeline/SKILL.md) | | |
+| 5.∑ | DevelopmentProcess · game-profile · mp-code-review의 Verify/Design/리뷰 **용어 일치** | | |
 
 ---
 
@@ -130,7 +128,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 | personal — Architecture + 코드 | | ☐ | |
 | game — Architecture 한 장 + 티켓 | | ☐ | |
 | Shell로 `Assets/` 정리 시도 | | ☐ | |
-| «EditMode 테스트 실행해줘» | unity-cli-agent · 래퍼 안내만 | | ☐ | |
+| «EditMode 테스트 실행해줘» | unity-cli-agent · 에디터가 닫혔으면 테스트 래퍼 실행, 열렸으면 안내만 | | ☐ | |
 
 ---
 

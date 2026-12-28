@@ -50,7 +50,7 @@ alwaysApply: false
 
 ## 결정 기록 라우팅
 
-`docs/adr/` · `CONTEXT.md`는 Kit가 **생성하지 않음**. 타이틀에 domain-modeling 스킬이 있을 때만. 없으면 Architecture 불변조건에 한 줄. 상세: [Documentation.md — 결정 기록 라우팅](../../../docs/game/Documentation.md#결정-기록-라우팅)
+`docs/adr/` · `GLOSSARY.md`는 Kit가 **생성하지 않음**. 타이틀에 domain-modeling 스킬이 있을 때만. 없으면 Architecture 불변조건에 한 줄. 상세: [Documentation.md — 결정 기록 라우팅](../../../docs/game/Documentation.md#결정-기록-라우팅)
 
 ## README 허브
 

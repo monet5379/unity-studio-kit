@@ -1,5 +1,5 @@
 ---
-description: Unity headless CLI — 에이전트 Shell 금지, 로컬 래퍼 안내
+description: Unity headless CLI — 에디터가 닫혔을 때 테스트 래퍼만 실행, 나머지는 안내
 alwaysApply: true
 ---
 
@@ -7,19 +7,25 @@ alwaysApply: true
 
 정본: [`docs/common/UnityCliAgent.md`](../../../docs/common/UnityCliAgent.md)
 
+## 실행해도 되는 것
+
+- `AGENTS.md` override의 `Unity CLI 진입점`에 적힌 **테스트 래퍼**. 그 프로젝트의 Unity 에디터가 **닫혀 있을 때만**
+- 작업과 관련된 테스트만 필터로 먼저 돌리고, 실행한 명령과 결과를 보고한다
+
 ## Must not
 
-- Shell에서 Unity `-batchmode` · `-executeMethod` · `unity test` 실행
-- Shell에서 프로젝트 `scripts/` · `tools/` 래퍼(`.ps1` · `.bat` · `sh` 등) 실행
+- Shell에서 Unity `-batchmode` · `-executeMethod` · `unity test` 직접 실행
+- 테스트가 아닌 Unity 래퍼(플레이어 빌드·스모크·에셋 생성) 실행
+- 에디터가 열려 있거나 확인되지 않을 때 테스트 래퍼 실행. 에디터를 대신 종료하지 않음
 - 래퍼 없을 때 임의 Unity CLI 경로·인자 invent
 
 ## Must
 
-- 검증·빌드·스모크가 필요하면 **실행하지 않고** `AGENTS.md` override · README · `scripts/README` · Architecture에 있는 **진입점 한 줄**을 채팅에 안내한다 (Windows: **`.bat` 우선**)
-- asmdef·코드 리뷰로 “컴파일 확인” — Unity batch로 대체하지 않음 ([`agent-scope.mdc`](agent-scope.mdc))
-- `/tdd`·seam의 red/green은 사용자가 실행하고 결과를 넘긴다. 에이전트는 테스트 작성과 asmdef 컴파일 확인까지. 결과가 없어도 Build는 거기까지 닫고, behavioral 판정은 Verify에서 한다
+- 에디터가 열려 있거나 빌드·스모크가 필요하면 **실행하지 않고** `AGENTS.md` override · README · `scripts/README` · Architecture에 있는 **진입점 한 줄**을 채팅에 안내한다 (Windows: **`.bat` 우선**)
+- C# 변경 후 asmdef·코드 리뷰로 참조를 확인. 실제 컴파일은 테스트 래퍼 결과로 판정 ([`agent-scope.mdc`](agent-scope.mdc))
+- `/tdd`·seam의 red/green은 테스트 래퍼로 직접 확인한다. 실행할 수 없으면 **미실행**으로 적고 사용자 결과를 기다린다. 통과로 쓰지 않는다
 - 사용자가 로그·exit code·결과 XML/JSON을 주면 그걸로 follow-up
 
 ## 예외
 
-- 사용자가 Shell 실행을 **명시 요청**한 경우
+- 그 밖의 Unity 실행은 사용자가 **명시 요청**한 경우만

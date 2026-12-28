@@ -32,13 +32,13 @@ Unity 6 LTS 플레이어 빌드를 설정·스크립트·자동화한다. 씬 �
 워크스페이스에 `AGENTS.md`·Architecture·기존 Editor 빌드 스크립트가 있으면:
 
 - Unity 프로젝트 루트, 씬 경로, Addressables 프로필, 타깃 플랫폼(예: Switch → Win64 proxy)은 **프로젝트가 이긴다**
-- 에이전트 Shell에서 `-batchmode` 실행 금지 · 로컬 래퍼 안내: Kit [UnityCliAgent.md](../../../docs/common/UnityCliAgent.md)
+- 에이전트 Shell에서 빌드용 `-batchmode` 실행 금지 · 로컬 래퍼 안내: Kit [UnityCliAgent.md](../../../docs/common/UnityCliAgent.md)
 - 이 스킬은 **범용 빌드 패턴**만 제공한다. 샘플 씬/`MyGameRuntime` 이름을 도메인 확인 없이 복사하지 않는다
 
 ## 핵심 워크플로
 
 1. **빌드할 씬 목록** — File → Build Profiles/Settings → Scene List, 또는 `EditorBuildSettings.scenes`. 목록에 있고 enabled인 씬만 포함. 인덱스 0이 시작 씬.
-2. **플랫폼 타깃** — 필요 시 `BuildTarget` / `EditorUserBuildSettings`로 active target 전환.
+2. **플랫폼 타깃** — 필요 시 `BuildTarget` / `EditorUserBuildSettings`로 active target 전환. 배치 모드에서는 `SwitchActiveBuildTarget`을 쓸 수 없으니 `-buildTarget` 인자로 정한다.
 3. **스크립팅 백엔드** (Player Settings) — **Mono**(빠른 이터레이션, 데스크톱) vs **IL2CPP**(AOT C++; 많은 플랫폼 필수, 성능·역공학 난이도↑). IL2CPP는 해당 플랫폼 C++ 툴체인 필요.
 4. **크기·성능** — Managed Stripping Level(Disabled → Minimal → Low → Medium → High). 반사만 쓰는 코드는 `link.xml`로 보호. Quality Settings는 플랫폼별.
 5. **스크립트 빌드** — `BuildPipeline.BuildPlayer(BuildPlayerOptions)` 후 **`BuildReport` 확인**. `Succeeded`가 아니면 파이프라인을 실패 처리.
@@ -107,7 +107,7 @@ Unity -batchmode -quit -nographics \
 
 ## 상세 참조
 
-멀티 플랫폼 CI 스크립트(타깃 전환, 버전 스탬프, 인자 파싱, exit code)와 Addressables content build 호출:
+멀티 플랫폼 CI 스크립트(타깃 지정, 버전 스탬프, 인자 파싱, exit code)와 Addressables content build 호출:
 
 → [references/ci-build-script.md](references/ci-build-script.md)
 

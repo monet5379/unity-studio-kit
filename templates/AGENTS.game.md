@@ -33,9 +33,16 @@ Kit Assets·문서 관례: `unity-studio-kit/docs/game/AssetsLayout.md` · `Docu
 
 ## 에이전트가 지킬 것
 
+### 안전 (Kit 규칙을 읽지 못하는 도구도 지킨다)
+
+- 삭제: `cmd` 삭제 명령(`rmdir` · `rd` · `del` · `erase`) 금지. 저장소 루트와 저장소 밖은 지우지 않는다. 디렉터리·재귀 삭제는 경로를 보여 주고 확인을 받은 뒤에만 한다. 절차: `unity-studio-kit/docs/common/ShellSafety.md`
+- Git: 요청 없이 force push · hard reset · `git config` 변경 금지.
+- Unity 실행: 에디터가 닫혀 있을 때 아래 표의 테스트 래퍼만 실행한다. 빌드와 임의의 `-batchmode` 명령은 하지 않는다. 범위: `unity-studio-kit/docs/common/UnityCliAgent.md`
+- Claude Code를 쓰면 `unity-studio-kit/templates/claude/settings.json`을 `.claude/settings.json`에 합쳐 `.meta` 편집과 위험한 삭제를 도구로도 막는다.
+
 ### Unity / 에셋
 
-- `.meta` 생성·수정·삭제 금지.
+- `.meta` 내용을 손으로 만들거나 고치지 않음. 에셋을 옮기거나 지울 때는 `.meta`도 함께, 새 에셋은 Unity가 만든 `.meta`와 같은 커밋에.
 - 공유 Core UPM **소스·PackageCache** 직접 수정 금지 — manifest pin·소비 코드만.
 - `ThirdParty/` · `Plugins/` 직접 수정 금지 (어댑터만 `Project/Scripts/ThirdPartyAdapters/`).
 - 설계 `.md`는 Assets 밖.
@@ -71,7 +78,7 @@ Kit 규약과 다른 값은 반드시 이 표(또는 아래 커밋 표)에 적�
 | 톤 예외 경로 | 예: `docs/interview/` · `Docs/notes/` 또는 — |
 | GDD 경로 | 예: `docs/project/gdd/` 또는 — |
 | 설계 정본 (Technical Design) | 예: `docs/design/ClassStructure.md` 또는 — |
-| Issue tracker | 이 repo의 GitHub Issues. 스펙 라벨 `spec`, 티켓 라벨 `ticket` · `Parent: #n` |
+| Issue tracker | 이 repo의 GitHub Issues. 스펙 라벨 `spec`, 티켓 라벨 `ticket` · 스펙의 sub-issue |
 | Issue tracker 모드 | GitHub (Kit 기본). 로컬 파일만 쓰려면 `로컬 티켓만` |
 | Status 어휘 | triage 5종 라벨 이름만. Project `Status` 5단계·Issue `Type` 3종은 Kit 고정 |
 | Optimization | 추적 시 `docs/.../optimization/` · 소규모면 — |
@@ -80,7 +87,7 @@ Kit 규약과 다른 값은 반드시 이 표(또는 아래 커밋 표)에 적�
 | asmdef (Game 등) | `<…>` |
 | 공유 Core 패키지 id | `<com.example.core>` (없으면 —) |
 | 네임스페이스 루트 | `<…>` |
-| Unity CLI 진입점 | 예: `scripts/unity-test.bat` · `—`(에디터만). 정본 `unity-studio-kit/docs/common/UnityCliAgent.md` |
+| Unity CLI 진입점 (테스트 래퍼) | 예: `scripts/unity-test.bat` · `—`(에디터만). 에이전트는 에디터가 닫혀 있을 때만 실행. 정본 `unity-studio-kit/docs/common/UnityCliAgent.md` |
 | Unity CLI 정본 문서 | 예: `scripts/README.md` · `Architecture_Testing` · — |
 
 ### 커밋 (이 repo)

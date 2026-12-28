@@ -29,7 +29,7 @@ Cursor: [`csharp-standards.mdc`](../../.cursor/rules/common/csharp-standards.mdc
 
 ## 프로퍼티
 
-- `{ get; init; }` **사용 금지**. 객체 이니셜라이저로만 채우는 패턴도 쓰지 않는다.
+- `{ get; init; }` **사용 금지**. Unity에는 `init`에 필요한 `IsExternalInit` 타입이 없어, 직접 선언하지 않으면 컴파일 오류(CS0518)가 난다 ([Unity C# compiler](https://docs.unity3d.com/6000.3/Documentation/Manual/csharp-compiler.html)). 객체 이니셜라이저로만 채우는 패턴도 쓰지 않는다.
 - 불변: 생성자 + `{ get; }`
 - 가변: `{ get; set; }`
 
@@ -54,7 +54,10 @@ public readonly struct Foo
 - Inspector: `[SerializeField] private` (+ 필요 시 읽기 전용 프로퍼티)
 - **플레이어 대면** UI 텍스트: `TextMeshProUGUI`만 — 레거시 `UnityEngine.UI.Text` 금지
 - **개발·데모 IMGUI** (**선택**, 오버레이 작업 시): [DevImgui.md](DevImgui.md) · personal은 [DemoGui.md](../personal/DemoGui.md)
-- **코드 주석을 추가하지 않는다** — 설명·목적용 주석(한 줄 한국어 포함) 금지. 의도는 이름·구조로 드러낸다.
+- **설명용 코드 주석을 추가하지 않는다** — 코드가 무엇을 하는지 적는 주석(한 줄 한국어 포함) 금지. 의도는 이름·구조로 드러낸다.
+- 예외는 두 가지이다. 코드만 봐서는 알 수 없는 **이유**이기 때문이다.
+  - 엔진·플랫폼·외부 패키지의 버그나 제약을 우회한 이유 한 줄. 가능하면 이슈 링크를 붙인다.
+  - 일부러 미룬 한계를 표시하는 `// ponytail:` · `// shortcut:`. [`ponytail-debt`](../../skills/ponytail-debt/SKILL.md)가 모아 본다.
 
 ## partial class
 
@@ -65,4 +68,5 @@ public readonly struct Foo
 ## hot path
 
 - `Update` / `FixedUpdate` / 빈번한 루프: LINQ·불필요한 문자열 할당·박싱·반복 `GetComponent<T>()` 금지
-- `GetComponent`: `Awake` 또는 지연 캐싱 (`??=`)
+- `GetComponent`: `Awake` 또는 지연 캐싱 (`if (_x == null) _x = GetComponent<T>();`)
+- `UnityEngine.Object` 파생 타입에는 `??` · `??=` · `?.`를 쓰지 않는다. 파괴된 객체를 null로 보지 않아 그대로 통과한다. `== null`로 비교한다 ([Unity Object](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Object.html))

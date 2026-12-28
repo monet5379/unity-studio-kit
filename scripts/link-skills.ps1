@@ -66,6 +66,7 @@ $Destinations = @()
 if ($Global) {
     $Destinations += (Join-Path $HOME ".claude\skills")
     $Destinations += (Join-Path $HOME ".agents\skills")
+    $Destinations += (Join-Path $HOME ".gemini\config\skills")
 }
 
 if ($ProjectPath -ne "") {

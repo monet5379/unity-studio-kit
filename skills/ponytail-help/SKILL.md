@@ -1,19 +1,19 @@
 ---
 name: ponytail-help
 description: >-
-  Quick reference for ponytail on mobile-idle: levels, six skills, Cursor
-  usage (copy install, no plugin). One-shot display. Use for /ponytail-help,
+  Quick reference for ponytail in unity-studio-kit: levels, six skills,
+  usage (junction install, no plugin). One-shot display. Use for /ponytail-help,
   ponytail help.
 license: MIT
 ---
 
-# Ponytail Help (mobile-idle)
+# Ponytail Help (unity-studio-kit)
 
 **Language:** [ponytail-locale-ko.md](../ponytail-locale-ko.md) — 이 카드 본문은 한국어로 표시.
 
 Display this card when invoked. One-shot; do not change mode or write flag files. **카드 전체를 한국어로** 표시([ponytail-locale-ko.md](../ponytail-locale-ko.md)).
 
-**이 저장소 설치:** [ponytail](https://github.com/DietrichGebert/ponytail) 스킬 6종을 `.cursor/skills/ponytail/` 번들에 복사 — upstream 플러그인·훅 아님. [README.md](../README.md). [`AGENTS.md`](../../../../AGENTS.md) + Kit C# 규칙이 ponytail 위에 적용됨. **답변 언어:** [ponytail-locale-ko.md](../ponytail-locale-ko.md).
+**설치:** [ponytail](https://github.com/DietrichGebert/ponytail) 스킬 6종의 정본은 `unity-studio-kit/skills/`이고, 프로젝트에는 `scripts/link-skills.ps1`로 정션 연결 — upstream 플러그인·훅 아님. [README.md](../README.md). 프로젝트 루트 `AGENTS.md` + Kit C# 규칙이 ponytail 위에 적용됨. **답변 언어:** [ponytail-locale-ko.md](../ponytail-locale-ko.md).
 
 ## 레벨
 
@@ -25,18 +25,18 @@ Display this card when invoked. One-shot; do not change mode or write flag files
 
 레벨은 이 채팅에서 ponytail 스킬을 따르는 동안 유효. upstream은 훅으로 모드 유지; **이 repo는 훅 없으면 유지 안 됨**.
 
-## 스킬 (mobile-idle)
+## 스킬
 
 | 스킬 | 트리거 | 역할 |
 |------|--------|------|
-| **ponytail** | `/ponytail` | 이 타이틀 Unity/C#/docs lazy 구현 모드. |
+| **ponytail** | `/ponytail` | 지금 프로젝트의 코드·문서 lazy 구현 모드. |
 | **ponytail-review** | `/ponytail-review` | diff·커밋 리뷰. |
-| **ponytail-audit** | `/ponytail-audit` | Project/Framework Scripts(또는 지정 폴더) 감사. |
+| **ponytail-audit** | `/ponytail-audit` | `AGENTS.md`에 적힌 스크립트 폴더(또는 지정 폴더) 감사. |
 | **ponytail-debt** | `/ponytail-debt` | `// ponytail:` / `// shortcut:` 원장. |
 | **ponytail-gain** | `/ponytail-gain` | upstream 벤치 점수판(이 repo 실측 아님). |
 | **ponytail-help** | `/ponytail-help` | 이 카드. |
 
-커밋 요청 시: Kit `unity-studio-kit/docs/common/CommitMessages.md` + [`AGENTS.md`](../../../../AGENTS.md) §커밋.
+커밋 요청 시: Kit `unity-studio-kit/docs/common/CommitMessages.md` + 프로젝트 루트 `AGENTS.md` §커밋.
 
 **Cursor:** 스킬 이름 또는 `/ponytail-review` 등 입력; 프로젝트에서 스킬 활성화. 서브에이전트는 레벨·스킬을 다시 불러주지 않으면 ponytail 미적용일 수 있음.
 

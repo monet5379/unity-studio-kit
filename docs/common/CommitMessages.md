@@ -1,6 +1,6 @@
 # 커밋 메시지
 
-personal · game 공통으로, [Conventional Commits](https://www.conventionalcommits.org/) 형식과 **제목·본문 작성법**을 맞춘다.  
+모든 프로필 공통으로, [Conventional Commits](https://www.conventionalcommits.org/) 형식과 **제목·본문 작성법**을 맞춘다.  
 프로젝트마다 다른 **scope 목록·언어 override·패치노트 경로**는 이 문서에 두지 않고, 각 repo `AGENTS.md`에 적는다.
 
 에이전트 요약: [`.cursor/rules/common/commit-messages.mdc`](../../.cursor/rules/common/commit-messages.mdc)  
@@ -89,7 +89,7 @@ fix: 타이틀 복귀 시 페이즈가 꼬이던 문제 수정
 - 최소 1문장. 제목과 같은 문장을 반복하지 않는다
 - 빈 줄로 제목과 본문을 구분한다
 - Breaking change가 있으면 본문 또는 footer에 `BREAKING CHANGE:`로 명시한다
-- 이슈 참조의 기본은 footer이다. 예: `Closes #12`
+- 이슈 참조의 기본은 footer이다. 예: `Refs #12`. `Closes`·`Fixes`는 기본 브랜치에 머지될 때 이슈를 자동으로 닫으므로 쓰지 않는다
 - 제목 끝 `(#n)`은 프로젝트 `AGENTS.md` 커밋 표에 그 행이 있을 때만 쓴다. 표에 없으면 제목에 이슈 번호를 붙이지 않는다.
 
 ---

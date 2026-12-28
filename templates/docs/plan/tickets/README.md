@@ -4,8 +4,8 @@
 
 트래커 조작: [`docs/agents/issue-tracker.md`](../../agents/issue-tracker.md). 운영 규칙은 Kit DevelopmentProcess (`unity-studio-kit/docs/game/DevelopmentProcess.md`)이다.
 
-- 스펙은 라벨 `spec`. 티켓은 라벨 `ticket`, 본문 `Parent: #<스펙 번호>`.
-- 의존은 `Blocked by: #<번호>`. `ready-for-human`은 뒤 티켓을 막지 않는다.
+- 스펙은 라벨 `spec`. 티켓은 라벨 `ticket`, 스펙의 sub-issue.
+- 선행 관계는 GitHub issue dependency. `ready-for-human`은 뒤 티켓을 막지 않는다.
 - 진행 상태는 Project `Status`, 종류는 Issue `Type`, 트리아지 라벨과 전환 규칙은 [`triage-labels`](../../agents/triage-labels.md).
 - 대화·Play 결과는 이슈 코멘트.
 - 남는 결정은 설계 정본 또는 `docs/adr/`로 돌린다.

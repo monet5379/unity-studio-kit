@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You don't remember every skill, so ask.
 
+> **This kit ships only part of the upstream set.** These skills are described below but are not installed: `/grill-me`, `/implement-spec`, `/improve-codebase-architecture`, `/pr`, `/prototype`, `/research`, `/retro`, `/teach`, `/to-questionnaire`, `/triage`, `/wait-what`, `/wayfinder`, `/wizard`, `/writing-for-agents`. Never tell the user to run one unless it appears in your available skills. Use what the kit has instead: `/grilling` for `/grill-me`, `/spec-to-prs` for `/implement-spec`, `/issue-to-pr` for `/pr`, `/ponytail-audit` for `/improve-codebase-architecture`. For triage, follow the project's `docs/agents/triage-labels.md`. For the rest, say the kit has no such skill and do the step in conversation.
+
 Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
 
 A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
