@@ -2,7 +2,7 @@
 name: ponytail-gain
 description: >-
   Show ponytail upstream benchmark savings (code, cost, speed). Not measured
-  per mobile-idle repo. One-shot display. Use for /ponytail-gain, ponytail
+  in the active project. One-shot display. Use for /ponytail-gain, ponytail
   impact.
 license: MIT
 ---
@@ -13,7 +13,7 @@ license: MIT
 
 Display this scoreboard when invoked. One-shot: do not change mode or write files.
 
-Figures are from the published **ponytail** agentic benchmark (not this Unity title): headless Claude Code (Opus 5.5) on 39 tasks in a FastAPI + React repo, 5 runs each, vs the same agent without the skill. Source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — `benchmarks/results/2026-10-07-agentic.md` and README.
+Figures are from the published **ponytail** agentic benchmark (not the active project): headless Claude Code (Opus 5.5) on 39 tasks in a FastAPI + React repo, 5 runs each, vs the same agent without the skill. Source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — `benchmarks/results/2026-10-07-agentic.md` and README.
 
 ## Scoreboard
 
@@ -30,7 +30,7 @@ ASCII 막대는 그대로 두고, 앞뒤 설명은 한국어.
   숨은 검증 통과  97%  (no-skill 96%)
   로직에 테스트 1개 필요 시 통과  98%  (no-skill 68%)
 
-  mobile-idle (이 저장소):
+  지금 프로젝트:
     /ponytail-debt   — 게임 코드 deferral 마커 집계
     /ponytail-audit  — 여기서 더 줄일 수 있는 곳
 ```

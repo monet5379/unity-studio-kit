@@ -1,7 +1,7 @@
 ---
 name: ponytail-audit
 description: >-
-  Quality audit of mobile-idle code (folder or whole game scripts): bugs,
+  Quality audit of the active project's code (folder or whole game scripts): bugs,
   security, load, missing tests, hot paths, lean cuts. Ranked report,
   changes nothing. Use for audit codebase, whole repo, find bloat, what to
   delete, /ponytail-audit.
@@ -10,21 +10,24 @@ license: MIT
 
 **Language:** [ponytail-locale-ko.md](../ponytail-locale-ko.md) — 리포트 본문·라벨은 한국어.
 
-Audit like the senior who inherits **mobile-idle** and gets paged when save or progress boot breaks.
+Audit like the senior who inherits the active project and gets paged when save or boot breaks.
 Order: correct, safe, holds under game load, tested, fast on hot paths, lean.
 One-shot report; change no code.
 
-## mobile-idle context
+## Project context
 
-- **Default scope:** `project/mobile-idle/Assets/Project/Scripts/` + `Assets/Framework/Scripts/`; user may name a subfolder (e.g. `UI/`, `App/`, `Economy/`).
-- **Also skim:** `Assets/Project/Tests/`, boot/scene docs under `docs/studio/` and title Architecture under `docs/project/` for areas you deep-read.
-- **Load assumption:** mobile idle session; do not claim device farm or store sign-off.
+Read the paths from the project root `AGENTS.md` (override table and layout). If a value is missing, find it in the repo and say what you assumed.
+
+- **Default scope:** the game and framework script folders; user may name a subfolder (e.g. `UI/`, `App/`, `Economy/`).
+- **Also skim:** the tests, and the Architecture or ADR pages under the document root for areas you deep-read.
+- **Load assumption:** one normal play session of this title; do not claim device farm or store sign-off.
 - **Ignore for deep read:** `Library/`, `Temp/`, `Logs/`, build outputs, PackageCache unless user asks.
+
 ## 1. Map first
 
-- In the mobile-idle repo, read `README.md`, `docs/project/README.md`, framework base `docs/studio/architecture/Architecture_FrameworkBase.md` if relevant.
-- Entry points: splash → boot → GameMain, progress bootstrap, save pipeline, major HUD/page flows.
-- Trace highest-cost paths: idle tick, currency recompute, Addressables load, save read/write, HUD refresh.
+- Read `README.md`, the document hub, and `GLOSSARY.md` or Architecture if they exist.
+- Entry points: boot scene → main scene, save pipeline, major HUD/page flows.
+- Trace highest-cost paths: per-frame tick, Addressables load, save read/write, HUD refresh.
 - Big tree: go deep where mistakes cost the most; say what you did not read.
 
 ## 2. Look for

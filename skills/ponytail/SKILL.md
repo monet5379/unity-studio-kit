@@ -20,7 +20,7 @@ This skill is managed centrally in `unity-studio-kit/skills/` (no plugin hooks) 
 ## Project rules (always with ponytail)
 
 - **Rules:** The active repo's `AGENTS.md` and Kit profile (`game` / `prototype`) win over generic ponytail when they differ.
-- **Unity (`game` profile):** Do not create, edit, or delete `.meta` files manually. Do not break scene/prefab/SO GUID refs. Do not edit shared Core UPM source/PackageCache or `ThirdParty/` / `Plugins/` (adapters only). Follow `unity-studio-kit/docs/common/Csharp.md`.
+- **Unity (`game` profile):** Do not create or edit `.meta` files by hand; when an asset moves or is deleted, move or delete its `.meta` with it. Do not break scene/prefab/SO GUID refs. Do not edit shared Core UPM source/PackageCache or `ThirdParty/` / `Plugins/` (adapters only). Follow `unity-studio-kit/docs/common/Csharp.md`.
 - **Prototype (`prototype` profile):** Follow `unity-studio-kit/docs/prototype/PrototypeProcess.md`. Keep pure ES modules, no bundlers/frameworks, do not hand-edit exported `json/`.
 - **Hot path:** Avoid unnecessary allocations/LINQ/repeated lookups in tick or combat loops.
 - **Tests:** Prefer one small executable check (unit test, headless check script, or assert) over explanatory comments when behavior is non-trivial.
@@ -28,14 +28,14 @@ This skill is managed centrally in `unity-studio-kit/skills/` (no plugin hooks) 
 
 ## Before you write
 
-Read the task and the code it touches. List every place your change must reach: callers, tests, ScriptableObject/Addressables data, prefab/scene refs. Check what your change could break: save, progress boot, GameMain HUD/pages, economy. That is scope. Extra features are not.
+Read the task and the code it touches. List every place your change must reach: callers, tests, ScriptableObject/Addressables data, prefab/scene refs. Check what your change could break: save, boot, main HUD/pages, economy. That is scope. Extra features are not.
 
 ## The smallest complete change
 
 Take the first option that fully works:
 
 1. Does it need to exist? Skip features, options and flexibility nobody asked for, and name them in one line.
-2. Already in this codebase (helper under `Project/Scripts/` or `Framework/Scripts/`, pattern in the same folder)? Use it the way surrounding code does.
+2. Already in this codebase (helper in the project's script folders, pattern in the same folder)? Use it the way surrounding code does.
 3. Unity / BCL / existing package already in the project? Use it unless the title has a house wrapper.
 4. An installed dependency already in `Packages/manifest.json`? Use it. Never add a package for a few lines.
 5. Can it be one line a reader gets at a glance? One line.

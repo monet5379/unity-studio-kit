@@ -1,4 +1,4 @@
-# Ponytail locale — Korean (mobile-idle)
+# Ponytail locale — Korean (unity-studio-kit)
 
 포니테일 스킬 6종(`ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`)을 따를 때 **사용자에게 보이는 설명·판정·표·카드 본문은 한국어**로 쓴다.
 
