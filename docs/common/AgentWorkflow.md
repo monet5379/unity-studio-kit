@@ -49,8 +49,9 @@ override 표(또는 커밋 표)에 적었을 때 Kit와 달라도 되는 항목�
 ## 검증
 
 - 가능한 한 작은 단위로 진행한다.
-- C# 변경 후 관련 asmdef가 컴파일되는지만 확인한다 (코드·리뷰 수준 — Unity batch로 대체하지 않음).
-- Unity headless CLI는 에이전트 Shell에서 실행하지 않는다. [UnityCliAgent.md](UnityCliAgent.md).
+- C# 변경 후 관련 asmdef 참조를 코드에서 확인한다.
+- 에디터가 닫혀 있으면 `AGENTS.md`에 적힌 테스트 래퍼로 관련 테스트를 돌린다. 그 밖의 Unity headless 실행은 하지 않는다. [UnityCliAgent.md](UnityCliAgent.md).
+- 실행하지 못한 검증은 **미실행**으로 보고한다.
 - 비 trivial 로직의 인라인 검증(assert·작은 테스트)은 포니테일을 따른다.
 - Play·스모크·QA 러너·「테스트해 보라」 제안은 프로필 규칙을 따른다. game은 DevelopmentProcess §Verify다.
 - 큰 구조 변경 시 프로젝트 문서(있으면 Architecture 등)를 같이 맞춘다. 문서 형식의 상세는 personal / game 프로필을 따른다.

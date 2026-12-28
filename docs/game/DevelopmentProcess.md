@@ -21,7 +21,7 @@ Cursor: [`development-process.mdc`](../../.cursor/rules/game/development-process
 
 `/implement`는 `/tdd`로 합의된 seam을 한 조각씩 만들고, `/code-review`(Standards · Spec)로 닫는다. 커밋은 타이틀 `AGENTS.md`를 따른다.
 
-`/tdd`의 red/green 실행은 사용자가 래퍼나 Test Runner로 하고 결과를 넘긴다. 에이전트는 테스트 코드를 작성하고 asmdef 컴파일만 확인한다. 실행 결과가 없어도 Build는 여기까지 닫는다. behavioral 통과는 Verify에서, 사용자가 넘긴 결과로만 판정한다.
+`/tdd`의 red/green은 에디터가 닫혀 있으면 에이전트가 테스트 래퍼로 직접 확인한다. 실행 범위는 [UnityCliAgent.md](../common/UnityCliAgent.md)를 따른다. 실행할 수 없으면 **미실행**으로 적고 Build를 닫되, 통과로 쓰지 않는다. behavioral 통과는 Verify에서 테스트 래퍼 결과나 사용자가 넘긴 결과로 판정한다. Play로 봐야 하는 기준은 사용자 결과로만 판정한다.
 
 Build 스타일(최소 diff)은 프로젝트 **`/ponytail`** 또는 AgentWorkflow §포니테일이다.
 
@@ -107,7 +107,7 @@ behavioral seam(어떤 씬 Play인지)은 타이틀 `AGENTS.md`에 적는다. �
 - Verify(대조)는 그 작업의 Success Criteria가 있으면 한다.
 - Plan「확인」은 그 작업의 behavioral 완료 기준이다. 티켓에 그 기준을 적는 것은 허용한다. `Tests`·`QA`·수동 시나리오·`Test plan` 절은 사용자 요청 없이 만들지 않는다.
 - 스모크·QA 러너·「테스트해 보라」제안·실행은 사용자 명시 요청 전 금지다.
-- Build 중 asmdef 컴파일 등 최소 기술 확인은 한다.
+- Build 중 asmdef 확인과 테스트 래퍼로 돌리는 관련 테스트는 한다. 이것은 QA 제안이 아니다.
 
 ## Recovery
 
@@ -133,7 +133,7 @@ Record 한 줄 형식: `Recovery: 컨텍스트 — 원인: … — 조치: …`
 | Design | `/to-spec`의 Implementation Decisions, Architecture | 구조 문서가 현재와 같음. 구조가 그대로면 생략 |
 | 착수 | 티켓 acceptance 또는 Success Criteria, `.meta` | 티켓 이슈가 있으면 `Status = Ready` · Type 지정 · 라벨 `ready-for-agent` |
 | DoD | Verify. 구조·계약이 바뀌었으면 Record | 티켓 이슈가 있으면 `Status = Done` 후 닫기 |
-| Build | `/implement`, `/tdd` | diff와 테스트 코드. asmdef 컴파일 확인까지. red/green은 사용자가 실행해 넘긴다 |
-| Verify | `/code-review`와 그 작업의 「확인」 | Spec 축과 Success Criteria. behavioral은 사용자가 넘긴 실행 결과 |
+| Build | `/implement`, `/tdd` | diff와 테스트 코드. 관련 테스트의 red/green 확인까지. 실행할 수 없으면 미실행으로 적는다 |
+| Verify | `/code-review`와 그 작업의 「확인」 | Spec 축과 Success Criteria. behavioral은 테스트 래퍼 결과 또는 사용자가 넘긴 실행 결과 |
 | Record | 커밋은 타이틀 규칙. 구조·계약이 바뀌면 해당 Architecture·설계 정본·Plan | 바뀐 페이지만. 티켓 이슈는 `Status = Done` 후 닫기. archive는 스펙 이슈를 닫는 동작 |
 | Recovery | `/grill-with-docs`(방향), Architecture 재배치(구조) | 컨텍스트·방향·구조만 Record 한 줄 |

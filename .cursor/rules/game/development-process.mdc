@@ -35,10 +35,10 @@ alwaysApply: false
 
 - 착수: 티켓 이슈가 있으면 `Status = Ready` · Type 지정 · 라벨 `ready-for-agent`
 - DoD: Verify 통과. 구조가 바뀌었으면 Record. 티켓 이슈가 있으면 `Status = Done` 후 닫기
-- Build: 테스트 코드와 asmdef 컴파일까지. red/green 실행은 사용자가 하고 결과를 넘긴다. 결과가 없어도 Build는 여기까지 닫는다
+- Build: 테스트 코드와 관련 테스트 통과까지. 에디터가 닫혀 있으면 테스트 래퍼로 red/green을 직접 확인한다. 실행할 수 없으면 미실행으로 적고 Build를 닫되, 통과로 쓰지 않는다
 - `/implement` 종료 = `/code-review`
 - **static** — 코드·문서·asmdef 리뷰
-- **behavioral** — Plan「확인」(그 작업의 완료 기준)·런타임. 코드 리뷰만으로 pass 금지. 판정은 사용자가 넘긴 실행 결과
+- **behavioral** — Plan「확인」(그 작업의 완료 기준)·런타임. 코드 리뷰만으로 pass 금지. 판정은 테스트 래퍼 결과 또는 사용자가 넘긴 실행 결과. Play 확인은 사용자 결과만
 - Record는 구조·계약이 바뀔 때만. 해당 Architecture·설계 정본·Plan. 바뀐 페이지만. 티켓 이슈는 `Status = Done` 후 닫기. archive는 스펙 이슈를 닫기
 - 스모크·QA **제안·실행**은 [`verification-qa-defaults.mdc`](verification-qa-defaults.mdc)
 

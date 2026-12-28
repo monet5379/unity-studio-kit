@@ -34,7 +34,7 @@ alwaysApply: true
 
 ## Unity CLI (에이전트)
 
-- headless Unity는 Shell 금지 · 로컬 래퍼 안내: [`unity-cli-agent.mdc`](unity-cli-agent.mdc) · [`UnityCliAgent.md`](../../../docs/common/UnityCliAgent.md)
+- 에디터가 닫혔을 때 테스트 래퍼만 Shell 실행 · 나머지 headless는 안내만: [`unity-cli-agent.mdc`](unity-cli-agent.mdc) · [`UnityCliAgent.md`](../../../docs/common/UnityCliAgent.md)
 
 ## Build (선택)
 

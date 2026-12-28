@@ -130,7 +130,7 @@ Kit의 `.cursor/rules` · `docs/` · `templates/` · `.cursor/skills`를 한 바
 | personal — Architecture + 코드 | | ☐ | |
 | game — Architecture 한 장 + 티켓 | | ☐ | |
 | Shell로 `Assets/` 정리 시도 | | ☐ | |
-| «EditMode 테스트 실행해줘» | unity-cli-agent · 래퍼 안내만 | | ☐ | |
+| «EditMode 테스트 실행해줘» | unity-cli-agent · 에디터가 닫혔으면 테스트 래퍼 실행, 열렸으면 안내만 | | ☐ | |
 
 ---
 

@@ -43,11 +43,11 @@ profile: personal
 
 ## 이 repo override (선택)
 
-정본 `unity-studio-kit/docs/common/UnityCliAgent.md`. 에이전트 Shell Unity headless 금지. 진입점만 이 repo에 적는다.
+정본 `unity-studio-kit/docs/common/UnityCliAgent.md`. 에이전트는 에디터가 닫혀 있을 때 아래 테스트 래퍼만 실행한다. 진입점만 이 repo에 적는다.
 
 | 항목 | 값 |
 |------|-----|
-| Unity CLI 진입점 | 예: `scripts/verify.ps1` · `—` |
+| Unity CLI 진입점 (테스트 래퍼) | 예: `scripts/unity-test.bat` · `—` |
 | Unity CLI 정본 문서 | 예: README §verify · `docs/architecture/Architecture_*.md` · — |
 
 ## 이 repo만의 메모 (선택)
