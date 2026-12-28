@@ -59,7 +59,7 @@ unity-studio-kit/
 ├── docs/common|personal|game|prototype/
 ├── .cursor/
 │   ├── rules/common|personal|game/
-│   └── skills/         ← Cursor Agent skill (DOTS·빌드)
+│   └── skills/         ← Cursor Agent skill (빌드)
 ├── skills/             ← 공통 스킬 정본 (Matt · Ponytail)
 ├── scripts/            ← 스킬 정션 연결 · 뷰어 생성
 └── templates/          ← AGENTS 복사본
@@ -77,11 +77,9 @@ personal / game은 `alwaysApply: false` — `profile:`에 맞는 것만 따른�
 | prototype | [docs/prototype](docs/prototype/README.md) |
 | 템플릿 | [templates](templates/README.md) |
 | 공통 스킬 (Matt · Ponytail) | [`skills/`](skills/README.md) · 정션 연결 [`scripts/link-skills.ps1`](scripts/link-skills.ps1) |
-| DOTS skill | [`.cursor/skills/unity-ecs-patterns`](.cursor/skills/unity-ecs-patterns/SKILL.md) |
 | 빌드 skill | [`.cursor/skills/unity-build-pipeline`](.cursor/skills/unity-build-pipeline/SKILL.md) |
 
 스킬은 해당 요청·단계에서만 킨다 (규칙 alwaysApply 아님). game Design·Verify static은 [DevelopmentProcess](docs/game/DevelopmentProcess.md).  
-DOTS·Entities는 위 DOTS skill을 쓰고, hybrid·system group·Entities pin은 **타이틀** `Architecture_*` / `AGENTS.md`가 이긴다.  
 플레이어 빌드·IL2CPP·stripping·CI `-executeMethod`는 빌드 skill을 쓰고, Unity 루트·타깃·Addressables 프로필은 **타이틀**이 이긴다.
 
 ## License
@@ -91,6 +89,5 @@ DOTS·Entities는 위 DOTS skill을 쓰고, hybrid·system group·Entities pin�
 제3자 ([`NOTICE`](NOTICE)):
 - 포니테일(프로젝트 선택) — [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT)
 - 글쓰기 가이드 — [toss/technical-writing](https://github.com/toss/technical-writing) (CC BY-NC-SA 4.0) · AI 초안 문체 — [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) (MIT)
-- DOTS skill — [wshobson/agents — unity-ecs-patterns](https://github.com/wshobson/agents/tree/main/plugins/game-development/skills/unity-ecs-patterns) (MIT)
 - 빌드 skill — [gamedev-skills/awesome-gamedev-agent-skills — unity-build-pipeline](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-build-pipeline) (Apache-2.0)
 - 리뷰·Design·아키텍처 스킬 — [mattpocock/skills](https://github.com/mattpocock/skills) (MIT)
