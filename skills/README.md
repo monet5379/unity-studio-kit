@@ -11,7 +11,7 @@
 | 단계 | 주로 쓰는 스킬 |
 |------|----------------|
 | 1. 기획 · 설계 · 이슈 분할 | `grill-with-docs` · `grilling` · `domain-modeling` · `codebase-design` · `to-spec` · `to-tickets` |
-| 2. 구현 · 브랜치 · PR | `implement` · `tdd` · `ponytail` · `issue-to-pr` · `spec-to-prs` · `diagnosing-bugs` · 자체 점검 `mp-code-review` |
+| 2. 구현 · 브랜치 · PR | `implement` · `tdd` · `ponytail` · `issue-to-pr` · `spec-to-prs` · `finish-pr` · `diagnosing-bugs` · 자체 점검 `mp-code-review` |
 | 3. PR 리뷰 | `mp-code-review` · `ponytail-review` · `ponytail-audit` |
 | 보조 · 탐색 | `ask-matt` · `handoff` · `ponytail-debt` · `ponytail-gain` · `ponytail-help` · `setup-matt-pocock-skills` |
 
